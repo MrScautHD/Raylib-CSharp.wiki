@@ -248,12 +248,188 @@ void PlayAutomationEvent(AutomationEvent event);                               /
 
 ## ShapeManager
 ```cs
+void SetShapesTexture(Texture2D texture, Rectangle source);                                        // Set texture and rectangle to be used on shapes drawing
 
+void DrawPixel(int posX, int posY, Color color);                                                   // Draw a pixel
+void DrawPixelV(Vector2 position, Color color);                                                    // Draw a pixel (Vector version)
+void DrawLine(int startPosX, int startPosY, int endPosX, int endPosY, Color color);                // Draw a line
+void DrawLineV(Vector2 startPos, Vector2 endPos, Color color);                                     // Draw a line (using gl lines)
+void DrawLineEx(Vector2 startPos, Vector2 endPos, float thick, Color color);                       // Draw a line (using triangles/quads)
+void DrawLineStrip(Vector2* points, int pointCount, Color color);                                  // Draw lines sequence (using gl lines)
+void DrawLineBezier(Vector2 startPos, Vector2 endPos, float thick, Color color);                   // Draw line segment cubic-bezier in-out interpolation
+void DrawCircle(int centerX, int centerY, float radius, Color color);                              // Draw a color-filled circle
+void DrawCircleSector(Vector2 center, float radius, float startAngle, float endAngle, int segments, Color color);    // Draw a piece of a circle
+void DrawCircleSectorLines(Vector2 center, float radius, float startAngle, float endAngle, int segments, Color color);     // Draw circle sector outline
+void DrawCircleGradient(int centerX, int centerY, float radius, Color color1, Color color2);       // Draw a gradient-filled circle
+void DrawCircleV(Vector2 center, float radius, Color color);                                       // Draw a color-filled circle (Vector version)
+void DrawCircleLines(int centerX, int centerY, float radius, Color color);                         // Draw circle outline
+void DrawCircleLinesV(Vector2 center, float radius, Color color);                                  // Draw circle outline (Vector version)
+void DrawEllipse(int centerX, int centerY, float radiusH, float radiusV, Color color);             // Draw ellipse
+void DrawEllipseLines(int centerX, int centerY, float radiusH, float radiusV, Color color);        // Draw ellipse outline
+void DrawRing(Vector2 center, float innerRadius, float outerRadius, float startAngle, float endAngle, int segments, Color color);         // Draw ring
+void DrawRingLines(Vector2 center, float innerRadius, float outerRadius, float startAngle, float endAngle, int segments, Color color);    // Draw ring outline
+void DrawRectangle(int posX, int posY, int width, int height, Color color);                        // Draw a color-filled rectangle
+void DrawRectangleV(Vector2 position, Vector2 size, Color color);                                  // Draw a color-filled rectangle (Vector version)
+void DrawRectangleRec(Rectangle rec, Color color);                                                 // Draw a color-filled rectangle
+void DrawRectanglePro(Rectangle rec, Vector2 origin, float rotation, Color color);                 // Draw a color-filled rectangle with pro parameters
+void DrawRectangleGradientV(int posX, int posY, int width, int height, Color color1, Color color2);// Draw a vertical-gradient-filled rectangle
+void DrawRectangleGradientH(int posX, int posY, int width, int height, Color color1, Color color2);// Draw a horizontal-gradient-filled rectangle
+void DrawRectangleGradientEx(Rectangle rec, Color col1, Color col2, Color col3, Color col4);       // Draw a gradient-filled rectangle with custom vertex colors
+void DrawRectangleLines(int posX, int posY, int width, int height, Color color);                   // Draw rectangle outline
+void DrawRectangleLinesEx(Rectangle rec, float lineThick, Color color);                            // Draw rectangle outline with extended parameters
+void DrawRectangleRounded(Rectangle rec, float roundness, int segments, Color color);              // Draw rectangle with rounded edges
+void DrawRectangleRoundedLines(Rectangle rec, float roundness, int segments, float lineThick, Color color);     // Draw rectangle with rounded edges outline
+void DrawTriangle(Vector2 v1, Vector2 v2, Vector2 v3, Color color);                                // Draw a color-filled triangle (vertex in counter-clockwise order!)
+void DrawTriangleLines(Vector2 v1, Vector2 v2, Vector2 v3, Color color);                           // Draw triangle outline (vertex in counter-clockwise order!)
+void DrawTriangleFan(Vector2* points, int pointCount, Color color);                                // Draw a triangle fan defined by points (first vertex is the center)
+void DrawTriangleStrip(Vector2* points, int pointCount, Color color);                              // Draw a triangle strip defined by points
+void DrawPoly(Vector2 center, int sides, float radius, float rotation, Color color);               // Draw a regular polygon (Vector version)
+void DrawPolyLines(Vector2 center, int sides, float radius, float rotation, Color color);          // Draw a polygon outline of n sides
+void DrawPolyLinesEx(Vector2 center, int sides, float radius, float rotation, float lineThick, Color color);    // Draw a polygon outline of n sides with extended parameters
+
+void DrawSplineLinear(Vector2* points, int pointCount, float thick, Color color);                  // Draw spline: Linear, minimum 2 points
+void DrawSplineBasis(Vector2* points, int pointCount, float thick, Color color);                   // Draw spline: B-Spline, minimum 4 points
+void DrawSplineCatmullRom(Vector2* points, int pointCount, float thick, Color color);              // Draw spline: Catmull-Rom, minimum 4 points
+void DrawSplineBezierQuadratic(Vector2* points, int pointCount, float thick, Color color);         // Draw spline: Quadratic Bezier, minimum 3 points (1 control point): [p1, c2, p3, c4...]
+void DrawSplineBezierCubic(Vector2* points, int pointCount, float thick, Color color);             // Draw spline: Cubic Bezier, minimum 4 points (2 control points): [p1, c2, c3, p4, c5, c6...]
+void DrawSplineSegmentLinear(Vector2 p1, Vector2 p2, float thick, Color color);                    // Draw spline segment: Linear, 2 points
+void DrawSplineSegmentBasis(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float thick, Color color);         // Draw spline segment: B-Spline, 4 points
+void DrawSplineSegmentCatmullRom(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float thick, Color color);    // Draw spline segment: Catmull-Rom, 4 points
+void DrawSplineSegmentBezierQuadratic(Vector2 p1, Vector2 c2, Vector2 p3, float thick, Color color);           // Draw spline segment: Quadratic Bezier, 2 points, 1 control point
+void DrawSplineSegmentBezierCubic(Vector2 p1, Vector2 c2, Vector2 c3, Vector2 p4, float thick, Color color);   // Draw spline segment: Cubic Bezier, 2 points, 2 control points
+
+Vector2 GetSplinePointLinear(Vector2 startPos, Vector2 endPos, float t);                           // Get (evaluate) spline point: Linear
+Vector2 GetSplinePointBasis(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float t);              // Get (evaluate) spline point: B-Spline
+Vector2 GetSplinePointCatmullRom(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float t);         // Get (evaluate) spline point: Catmull-Rom
+Vector2 GetSplinePointBezierQuad(Vector2 p1, Vector2 c2, Vector2 p3, float t);                     // Get (evaluate) spline point: Quadratic Bezier
+Vector2 GetSplinePointBezierCubic(Vector2 p1, Vector2 c2, Vector2 c3, Vector2 p4, float t);        // Get (evaluate) spline point: Cubic Bezier
+
+bool CheckCollisionRecs(Rectangle rec1, Rectangle rec2);                                           // Check collision between two rectangles
+bool CheckCollisionCircles(Vector2 center1, float radius1, Vector2 center2, float radius2);        // Check collision between two circles
+bool CheckCollisionCircleRec(Vector2 center, float radius, Rectangle rec);                         // Check collision between circle and rectangle
+bool CheckCollisionPointRec(Vector2 point, Rectangle rec);                                         // Check if point is inside rectangle
+bool CheckCollisionPointCircle(Vector2 point, Vector2 center, float radius);                       // Check if point is inside circle
+bool CheckCollisionPointTriangle(Vector2 point, Vector2 p1, Vector2 p2, Vector2 p3);               // Check if point is inside a triangle
+bool CheckCollisionPointPoly(Vector2 point, Vector2* points, int pointCount);                      // Check if point is within a polygon described by array of vertices
+bool CheckCollisionLines(Vector2 startPos1, Vector2 endPos1, Vector2 startPos2, Vector2 endPos2, Vector2* collisionPoint);    // Check the collision between two lines defined by two points each, returns collision point by reference
+bool CheckCollisionPointLine(Vector2 point, Vector2 p1, Vector2 p2, int threshold);                // Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]
+Rectangle GetCollisionRec(Rectangle rec1, Rectangle rec2);                                         // Get collision rectangle for two rectangles collision
 ```
 
 ## TextureManager
 ```cs
+Image LoadImage(string fileName);                                                                  // Load image from file into CPU memory (RAM)
+Image LoadImageRaw(string fileName, int width, int height, int format, int headerSize);            // Load image from RAW file data
+Image LoadImageSvg(string fileName, int width, int height);                                        // Load image from SVG file data or string with specified size
+Image LoadImageAnim(string fileName, int* frames);                                                 // Load image sequence from file (frames appended to image.data)
+Image LoadImageFromMemory(string fileType, byte* fileData, int dataSize);                          // Load image from memory buffer, fileType refers to extension: i.e. '.png'
+Image LoadImageFromTexture(Texture2D texture);                                                     // Load image from GPU texture data
+Image LoadImageFromScreen();                                                                       // Load image from screen buffer and (screenshot)
+bool IsImageReady(Image image);                                                                    // Check if an image is ready
+void UnloadImage(Image image);                                                                     // Unload image from CPU memory (RAM)
+bool ExportImage(Image image, string fileName);                                                    // Export image data to file, returns true on success
+char* ExportImageToMemory(Image image, string fileType, int* fileSize);                            // Export image to memory buffer
+bool ExportImageAsCode(Image image, string fileName);                                              // Export image as code file defining an array of bytes, returns true on success
 
+Image GenImageColor(int width, int height, Color color);                                           // Generate image: plain color
+Image GenImageGradientLinear(int width, int height, int direction, Color start, Color end);        // Generate image: linear gradient, direction in degrees [0..360], 0=Vertical gradient
+Image GenImageGradientRadial(int width, int height, float density, Color inner, Color outer);      // Generate image: radial gradient
+Image GenImageGradientSquare(int width, int height, float density, Color inner, Color outer);      // Generate image: square gradient
+Image GenImageChecked(int width, int height, int checksX, int checksY, Color col1, Color col2);    // Generate image: checked
+Image GenImageWhiteNoise(int width, int height, float factor);                                     // Generate image: white noise
+Image GenImagePerlinNoise(int width, int height, int offsetX, int offsetY, float scale);           // Generate image: perlin noise
+Image GenImageCellular(int width, int height, int tileSize);                                       // Generate image: cellular algorithm, bigger tileSize means bigger cells
+Image GenImageText(int width, int height, string text);                                            // Generate image: grayscale image from text data
+
+Image ImageCopy(Image image);                                                                      // Create an image duplicate (useful for transformations)
+Image ImageFromImage(Image image, Rectangle rec);                                                  // Create an image from another image piece
+Image ImageText(string text, int fontSize, Color color);                                           // Create an image from text (default font)
+Image ImageTextEx(Font font, string text, float fontSize, float spacing, Color tint);              // Create an image from text (custom sprite font)
+void ImageFormat(ref Image image, int newFormat);                                                  // Convert image data to desired format
+void ImageToPOT(ref Image image, Color fill);                                                      // Convert image to POT (power-of-two)
+void ImageCrop(ref Image image, Rectangle crop);                                                   // Crop an image to a defined rectangle
+void ImageAlphaCrop(ref Image image, float threshold);                                             // Crop image depending on alpha value
+void ImageAlphaClear(ref Image image, Color color, float threshold);                               // Clear alpha channel to desired color
+void ImageAlphaMask(ref Image image, Image alphaMask);                                             // Apply alpha mask to image
+void ImageAlphaPremultiply(ref Image image);                                                       // Premultiply alpha channel
+void ImageBlurGaussian(ref Image image, int blurSize);                                             // Apply Gaussian blur using a box blur approximation
+void ImageResize(ref Image image, int newWidth, int newHeight);                                    // Resize image (Bicubic scaling algorithm)
+void ImageResizeNN(ref Image image, int newWidth,int newHeight);                                   // Resize image (Nearest-Neighbor scaling algorithm)
+void ImageResizeCanvas(ref Image image, int newWidth, int newHeight, int offsetX, int offsetY, Color fill);    // Resize canvas and fill with color
+void ImageMipmaps(ref Image image);                                                                // Compute all mipmap levels for a provided image
+void ImageDither(ref Image image, int rBpp, int gBpp, int bBpp, int aBpp);                         // Dither image data to 16bpp or lower (Floyd-Steinberg dithering)
+void ImageFlipVertical(ref Image image);                                                           // Flip image vertically
+void ImageFlipHorizontal(ref Image image);                                                         // Flip image horizontally
+void ImageRotate(ref Image image, int degrees);                                                    // Rotate image by input angle in degrees (-359 to 359)
+void ImageRotateCW(ref Image image);                                                               // Rotate image clockwise 90deg
+void ImageRotateCCW(ref Image image);                                                              // Rotate image counter-clockwise 90deg
+void ImageColorTint(ref Image image, Color color);                                                 // Modify image color: tint
+void ImageColorInvert(ref Image image);                                                            // Modify image color: invert
+void ImageColorGrayscale(ref Image image);                                                         // Modify image color: grayscale
+void ImageColorContrast(ref Image image, float contrast);                                          // Modify image color: contrast (-100 to 100)
+void ImageColorBrightness(ref Image image, int brightness);                                        // Modify image color: brightness (-255 to 255)
+void ImageColorReplace(ref Image image, Color color, Color replace);                               // Modify image color: replace color
+Color* LoadImageColors(Image image);                                                               // Load color data from image as a Color array (RGBA - 32bit)
+Color* LoadImagePalette(Image image, int maxPaletteSize, int* colorCount);                         // Load colors palette from image as a Color array (RGBA - 32bit)
+void UnloadImageColors(Color* colors);                                                             // Unload color data loaded with LoadImageColors()
+void UnloadImagePalette(Color* colors);                                                            // Unload colors palette loaded with LoadImagePalette()
+Rectangle GetImageAlphaBorder(Image image, float threshold);                                       // Get image alpha border rectangle
+Color GetImageColor(Image image, int x, int y);                                                    // Get image pixel color at (x, y) position
+
+void ImageClearBackground(ref Image dst, Color color);                                             // Clear image background with given color
+void ImageDrawPixel(ref Image dst, int posX, int posY, Color color);                               // Draw pixel within an image
+void ImageDrawPixelV(ref Image dst, Vector2 position, Color color);                                // Draw pixel within an image (Vector version)
+void ImageDrawLine(ref Image dst, int startPosX, int startPosY, int endPosX, int endPosY, Color color);    // Draw line within an image
+void ImageDrawLineV(ref Image dst, Vector2 start, Vector2 end, Color color);                       // Draw line within an image (Vector version)
+void ImageDrawCircle(ref Image dst, int centerX, int centerY, int radius, Color color);            // Draw a filled circle within an image
+void ImageDrawCircleV(ref Image dst, Vector2 center, int radius, Color color);                     // Draw a filled circle within an image (Vector version)
+void ImageDrawCircleLines(ref Image dst, int centerX, int centerY, int radius, Color color);       // Draw circle outline within an image
+void ImageDrawCircleLinesV(ref Image dst, Vector2 center, int radius, Color color);                // Draw circle outline within an image (Vector version)
+void ImageDrawRectangle(ref Image dst, int posX, int posY, int width, int height, Color color);    // Draw rectangle within an image
+void ImageDrawRectangleV(ref Image dst, Vector2 position, Vector2 size, Color color);              // Draw rectangle within an image (Vector version)
+void ImageDrawRectangleRec(ref Image dst, Rectangle rec, Color color);                             // Draw rectangle within an image
+void ImageDrawRectangleLines(ref Image dst, Rectangle rec, int thick, Color color);                // Draw rectangle lines within an image
+void ImageDraw(ref Image dst, Image src, Rectangle srcRec, Rectangle dstRec, Color tint);          // Draw a source image within a destination image (tint applied to source)
+void ImageDrawText(ref Image dst, string text, int posX, int posY, int fontSize, Color color);     // Draw text (using default font) within an image (destination)
+void ImageDrawTextEx(ref Image dst, Font font, string text, Vector2 position, float fontSize, float spacing, Color tint);    // Draw text (custom sprite font) within an image (destination)
+
+Texture2D LoadTexture(strin fileName);                                                             // Load texture from file into GPU memory (VRAM)
+Texture2D LoadTextureFromImage(Image image);                                                       // Load texture from image data
+TextureCubemap LoadTextureCubemap(Image image, int layout);                                        // Load cubemap from image, multiple image cubemap layouts supported
+RenderTexture2D LoadRenderTexture(int width, int height);                                          // Load texture for rendering (framebuffer)
+bool IsTextureReady(Texture2D texture);                                                            // Check if a texture is ready
+void UnloadTexture(Texture2D texture);                                                             // Unload texture from GPU memory (VRAM)
+bool IsRenderTextureReady(RenderTexture2D target);                                                 // Check if a render texture is ready
+void UnloadRenderTexture(RenderTexture2D target);                                                  // Unload render texture from GPU memory (VRAM)
+void UpdateTexture(Texture2D texture, void* pixels);                                               // Update GPU texture with new data
+void UpdateTextureRec(Texture2D texture, Rectangle rec, void* pixels);                             // Update GPU texture rectangle with new data
+
+void GenTextureMipmaps(ref Texture2D texture);                                                     // Generate GPU mipmaps for a texture
+void SetTextureFilter(Texture2D texture, int filter);                                              // Set texture scaling filter mode
+void SetTextureWrap(Texture2D texture, int wrap);                                                  // Set texture wrapping mode
+
+void DrawTexture(Texture2D texture, int posX, int posY, Color tint);                               // Draw a Texture2D
+void DrawTextureV(Texture2D texture, Vector2 position, Color tint);                                // Draw a Texture2D with position defined as Vector2
+void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint);  // Draw a Texture2D with extended parameters
+void DrawTextureRec(Texture2D texture, Rectangle source, Vector2 position, Color tint);            // Draw a part of a texture defined by a rectangle
+void DrawTexturePro(Texture2D texture, Rectangle source, Rectangle dest, Vector2 origin, float rotation, Color tint);    // Draw a part of a texture defined by a rectangle with 'pro' parameters
+void DrawTextureNPatch(Texture2D texture, NPatchInfo nPatchInfo, Rectangle dest, Vector2 origin, float rotation, Color tint);    // Draws a texture (or part of it) that stretches or shrinks nicely
+
+Color Fade(Color color, float alpha);                                 // Get color with alpha applied, alpha goes from 0.0f to 1.0f
+int ColorToInt(Color color);                                          // Get hexadecimal value for a Color
+Vector4 ColorNormalize(Color color);                                  // Get Color normalized as float [0..1]
+Color ColorFromNormalized(Vector4 normalized);                        // Get Color from normalized values [0..1]
+Vector3 ColorToHSV(Color color);                                      // Get HSV values for a Color, hue [0..360], saturation/value [0..1]
+Color ColorFromHSV(float hue, float saturation, float value);         // Get a Color from HSV values, hue [0..360], saturation/value [0..1]
+Color ColorTint(Color color, Color tint);                             // Get color multiplied with another color
+Color ColorBrightness(Color color, float factor);                     // Get color with brightness correction, brightness factor goes from -1.0f to 1.0f
+Color ColorContrast(Color color, float contrast);                     // Get color with contrast correction, contrast values between -1.0f and 1.0f
+Color ColorAlpha(Color color, float alpha);                           // Get color with alpha applied, alpha goes from 0.0f to 1.0f
+Color ColorAlphaBlend(Color dst, Color src, Color tint);              // Get src alpha-blended into dst color with tint
+Color GetColor(unsigned int hexValue);                                // Get Color structure from hexadecimal value
+Color GetPixelColor(void* srcPtr, int format);                        // Get Color from a source pixel pointer of certain format
+void SetPixelColor(void* dstPtr, Color color, int format);            // Set color formatted into destination pixel pointer
+int GetPixelDataSize(int width, int height, int format);              // Get pixel data size in bytes for certain format
 ```
 
 ## TextManager
