@@ -1,5 +1,9 @@
-Cheatsheet
-==========
+<p align="center">
+  <img alt="Logo" src="https://github.com/MrScautHD/Raylib-CSharp/assets/72702101/f798360f-5c61-4b0b-b028-41b36c094fba)" />
+</p>
+
+<h1 align="center" style="margin-top: 0px;">Welcome to the Raylib-CSharp Wiki 🎉</h1>
+<h4 align="center">This wiki is dedicated to all things in Raylib-CSharp. Explore our documentation and guides to get started!</h4>
 
 ## Raylib
 ```cs
