@@ -10,10 +10,12 @@
 void TakeScreenshot(string fileName);                 // Takes a screenshot of current screen (filename extension defines format)
 void SetConfigFlags(ConfigFlag flags);                // Setup init configuration flags (view FLAGS)
 void OpenURL(string url);                             // Open URL with default system browser (if available)
+
 void SetRandomSeed(int seed);                         // Set the seed for the random number generator
 int GetRandomValue(int min, int max);                 // Get a random value between min and max (both included)
 int* LoadRandomSequence(int count, int min, int max); // Load random values sequence, no values repeated
 void UnloadRandomSequence(int* sequence);             // Unload random values sequence
+
 void* MemAlloc(int size);                             // Internal memory allocator
 void* MemRealloc(void* ptr, int size);                // Internal memory reallocator
 void MemFree(void* ptr);                              // Internal memory free
@@ -117,6 +119,7 @@ void Unload(Shader shader);                           // Unload shader from GPU 
 ```cs
 void Update(ref Camera3D camera, CameraMode mode);                                     // Update camera position for selected mode
 void UpdatePro(ref Camera3D camera, Vector3 movement, Vector3 rotation, float zoom);   // Update camera movement/rotation
+
 Ray GetMouseRay(Vector2 mousePosition, Camera3D camera);                               // Get a ray trace from mouse position
 Matrix4x4 GetMatrix(Camera3D camera);                                                  // Get camera transform matrix (view matrix)
 Matrix4x4 GetMatrix2D(Camera2D camera);                                                // Get camera 2d transform matrix
@@ -134,6 +137,7 @@ bool IsCursorHidden();                                // Check if cursor is not 
 void EnableCursor();                                  // Enables cursor (unlock cursor)
 void DisableCursor();                                 // Disables cursor (lock cursor)
 bool IsCursorOnScreen();                              // Check if cursor is on the screen
+
 bool IsKeyPressed(KeyboardKey key);                   // Check if a key has been pressed once
 bool IsKeyPressedRepeat(KeyboardKey key);             // Check if a key has been pressed again (Only PLATFORM_DESKTOP)
 bool IsKeyDown(KeyboardKey key);                      // Check if a key is being pressed
@@ -142,6 +146,7 @@ bool IsKeyUp(KeyboardKey key);                        // Check if a key is NOT b
 KeyboardKey GetKeyPressed();                          // Get key pressed (keycode), call it multiple times for keys queued, returns 0 when the queue is empty
 int GetCharPressed();                                 // Get char pressed (unicode), call it multiple times for chars queued, returns 0 when the queue is empty
 void SetExitKey(KeyboardKey key);                     // Set a custom key to exit program (default is ESC)
+
 bool IsGamepadAvailable(int gamepad);                 // Check if a gamepad is available
 string GetGamepadName(int gamepad);                   // Get gamepad internal name id
 bool IsGamepadButtonPressed(int gamepad, GamepadButton button);    // Check if a gamepad button has been pressed once
@@ -152,6 +157,7 @@ int GetGamepadButtonPressed();                        // Get the last gamepad bu
 int GetGamepadAxisCount(int gamepad);                 // Get gamepad axis count for a gamepad
 float GetGamepadAxisMovement(int gamepad, int axis);  // Get axis movement value for a gamepad axis
 int SetGamepadMappings(string mappings);              // Set internal gamepad mappings (SDL_GameControllerDB)
+
 bool IsMouseButtonPressed(MouseButton button);        // Check if a mouse button has been pressed once
 bool IsMouseButtonDown(MouseButton button);           // Check if a mouse button is being pressed
 bool IsMouseButtonReleased(MouseButton button);       // Check if a mouse button has been released once
@@ -166,11 +172,13 @@ void SetMouseScale(float scaleX, float scaleY);       // Set mouse scaling
 float GetMouseWheelMove();                            // Get mouse wheel movement for X or Y, whichever is larger
 Vector2 GetMouseWheelMoveV();                         // Get mouse wheel movement for both X and Y
 void SetMouseCursor(MouseCursor cursor);              // Set mouse cursor
+
 int GetTouchX();                                      // Get touch position X for touch point 0 (relative to screen size)
 int GetTouchY();                                      // Get touch position Y for touch point 0 (relative to screen size)
 Vector2 GetTouchPosition(int index);                  // Get touch position XY for a touch point index (relative to screen size)
 int GetTouchPointId(int index);                       // Get touch point identifier for given index
 int GetTouchPointCount();                             // Get number of touch points
+
 void PollInputEvents();                               // Register all input events
 ```
 
@@ -219,6 +227,7 @@ bool IsFileDropped();                                 // Check if a file has bee
 FilePathList LoadDroppedFiles();                      // Load dropped filepaths
 void UnloadDroppedFiles(FilePathList files);          // Unload dropped filepaths
 long GetFileModTime(string fileName);                 // Get file modification time (last write time)
+
 byte* CompressData(byte* data, int dataSize, int* compDataSize);          // Compress data (DEFLATE algorithm), memory must be MemFree()
 byte* DecompressData(byte* compData, int compDataSize, int* dataSize);    // Decompress data (DEFLATE algorithm), memory must be MemFree()
 string EncodeDataBase64(byte* data, int dataSize, int* outputSize);       // Encode data to Base64 string, memory must be MemFree()
@@ -235,4 +244,149 @@ void SetAutomationEventBaseFrame(int frame);                                   /
 void StartAutomationEventRecording();                                          // Start recording automation events (AutomationEventList must be set)
 void StopAutomationEventRecording();                                           // Stop recording automation events
 void PlayAutomationEvent(AutomationEvent event);                               // Play a recorded automation event
+```
+
+## ShapeManager
+```cs
+
+```
+
+## TextureManager
+```cs
+
+```
+
+## TextManager
+```cs
+
+```
+
+## ModelManager
+```cs
+
+```
+
+## AudioManager
+```cs
+
+```
+
+## Structs
+```cs
+struct AudioStream                                    // AudioStream, custom audio stream
+struct Music                                          // Music, audio stream, anything longer than ~10 seconds should be streamed
+struct Sound                                          // Sound
+struct Wave                                           // Wave, audio wave data
+
+struct Camera2D                                       // Camera2D, defines position/orientation in 2d space
+struct Camera3D                                       // Camera, defines position/orientation in 3d space
+
+struct BoundingBox                                    // BoundingBox
+struct Ray                                            // Ray, ray for raycasting
+struct RayCollision                                   // RayCollision, ray hit information
+
+struct Font                                           // Font, font texture and GlyphInfo array data
+struct GlyphInfo                                      // GlyphInfo, font characters glyphs info
+
+struct BoneInfo                                       // Bone, skeletal animation bone
+struct Mesh                                           // Mesh, vertex data and vao/vbo
+struct Model                                          // Model, meshes, materials and animation data
+struct ModelAnimation                                 // ModelAnimation
+
+struct FilePathList                                   // File path list
+
+struct Image                                          // Image, pixel data stored in CPU memory (RAM)
+
+struct Material                                       // Material, includes shader and maps
+struct MaterialMap                                    // MaterialMap
+
+struct Color                                          // Color, 4 components, R8G8B8A8 (32bit)
+struct Transform                                      // Transform, vectex transformation data
+
+struct DrawCall                                       // DrawCall
+struct RenderBatch                                    // RenderBatch
+struct VertexBuffer                                   // VertexBuffer
+
+struct Shader                                         // Shader
+
+struct Texture2D                                      // Texture, tex data stored in GPU memory (VRAM)
+
+struct NPatchInfo                                     // NPatchInfo, n-patch layout info
+struct RenderTexture2D                                // RenderTexture, fbo for texture rendering
+
+struct VrDeviceInfo                                   // VrDeviceInfo, Head-Mounted-Display device parameters
+struct VrStereoConfig                                 // VrStereoConfig, VR stereo rendering configuration for simulator
+```
+
+## Enums
+```cs
+enum CameraMode
+enum CameraProjection
+
+enum FontType
+
+enum PixelFormat
+
+enum GamepadAxis
+enum GamepadButton
+enum Gesture
+enum MouseButton 
+enum KeyboardKey
+enum MouseButton
+enum MouseCursor
+
+enum TraceLogLevel
+
+enum MaterialMapIndex
+
+enum FramebufferAttachTextureType
+enum FramebufferAttachType
+
+enum DrawMode
+enum GlVersion
+enum MatrixMode
+
+enum ShaderAttributeDataType
+enum ShaderLocationIndex
+enum ShaderUniformDataType
+
+enum CubemapLayout
+enum TextureFilter
+enum TextureWrap
+
+enum BlendMode
+enum NPatchLayout
+
+enum ConfigFlags
+```
+
+## Colors
+```cs
+Color LightGray = new Color(200, 200, 200, 255);    // Light Gray
+Color Gray = new Color(130, 130, 130, 255);         // Gray
+Color DarkGray = new Color(80, 80, 80, 255);        // Dark Gray
+Color Yellow = new Color(253, 249, 0, 255);         // Yellow
+Color Gold = new Color(255, 203, 0, 255);           // Gold
+Color Orange = new Color(255, 161, 0, 255);         // Orange
+Color Pink = new Color(255, 109, 194, 255);         // Pink
+Color Red = new Color(230, 41, 55, 255);            // Red
+Color Maroon = new Color(190, 33, 55, 255);         // Maroon
+Color Green = new Color(0, 228, 48, 255);           // Green
+Color Lime = new Color(0, 158, 47, 255);            // Lime
+Color DarkGreen = new Color(0, 117, 44, 255);       // Dark Green
+Color SkyBlue = new Color(102, 191, 255, 255);      // Sky Blue
+Color Blue = new Color(0, 121, 241, 255);           // Blue
+Color DarkBlue = new Color(0, 82, 172, 255);        // Dark Blue
+Color Purple = new Color(200, 122, 255, 255);       // Purple
+Color Violet = new Color(135, 60, 190, 255);        // Violet
+Color DarkPurple = new Color(112, 31, 126, 255);    // Dark Purple
+Color Beige = new Color(211, 176, 131, 255);        // Beige
+Color Brown = new Color(127, 106, 79, 255);         // Brown
+Color DarkBrown = new Color(76, 63, 47, 255);       // Dark Brown
+
+Color White = new Color(255, 255, 255, 255);        // White
+Color Black = new Color(0, 0, 0, 255);              // Black
+Color Blank = new Color(0, 0, 0, 0);                // Blank (Transparent)
+Color Magenta = new Color(255, 0, 255, 255);        // Magenta
+Color RayWhite = new Color(245, 245, 245, 255);     // My own White (raylib logo)
 ```
