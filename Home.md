@@ -93,13 +93,13 @@ void EndVrStereoMode();                               // End stereo rendering (r
 void SwapScreenBuffer();                              // Swap back buffer with front buffer (screen drawing)
 ```
 
-## Vr
+## VrManager
 ```cs
 VrStereoConfig LoadVrStereoConfig(VrDeviceInfo device);    // Load VR stereo config for VR simulator device parameters
 void UnloadVrStereoConfig(VrStereoConfig config);          // Unload VR stereo config
 ```
 
-## Shader
+## ShaderManager
 ```cs
 Shader Load(string vsFileName, string fsFileName);    // Load shader from files and bind default locations
 Shader LoadFromMemory(string vsCode, string fsCode);  // Load shader from code strings and bind default locations
@@ -113,7 +113,7 @@ void SetValueTexture(Shader shader, int locIndex, Texture2D texture);   // Set s
 void Unload(Shader shader);                           // Unload shader from GPU memory (VRAM)
 ```
 
-## Camera
+## CameraManager
 ```cs
 void Update(ref Camera3D camera, CameraMode mode);                                     // Update camera position for selected mode
 void UpdatePro(ref Camera3D camera, Vector3 movement, Vector3 rotation, float zoom);   // Update camera movement/rotation
@@ -190,7 +190,7 @@ void SetTraceLogLevel(TraceLogLevel logLevel);        // Set the current thresho
 void SetTraceLogCallback(delegate* unmanaged[Cdecl]<int, sbyte*, sbyte*, void> callback);    // Set custom trace log
 ```
 
-## FileAccessor
+## FileManager
 ```cs
 byte* LoadFileData(string fileName, uint* dataSize);  // Load file data as byte array (read)
 void UnloadFileData(byte* data);                      // Unload file data allocated by LoadFileData()
@@ -225,7 +225,7 @@ string EncodeDataBase64(byte* data, int dataSize, int* outputSize);       // Enc
 byte* DecodeDataBase64(byte* data, int* outputSize);                      // Decode Base64 string data, memory must be MemFree()
 ```
 
-## Automation
+## AutomationManager
 ```cs
 AutomationEventList LoadAutomationEventList(string fileName);                  // Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS
 void UnloadAutomationEventList(ref AutomationEventList list);                  // Unload automation events list from file
