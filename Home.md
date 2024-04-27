@@ -54,3 +54,13 @@ Cheatsheet
     void EnableEventWaiting();                            // Enable waiting for events on EndDrawing(), no automatic event polling
     void DisableEventWaiting();                           // Disable waiting for events on EndDrawing(), automatic events polling
 ```
+
+## Cursor
+```cs
+    void Show();                                         // Shows cursor
+    void Hide();                                         // Hides cursor
+    bool IsHidden();                                     // Check if cursor is not visible
+    void Enable();                                       // Enables cursor (unlock cursor)
+    void Disable();                                      // Disables cursor (lock cursor)
+    bool IsOnScreen();                                   // Check if cursor is on the screen
+```
