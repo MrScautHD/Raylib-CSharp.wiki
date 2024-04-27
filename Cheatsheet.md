@@ -1,7 +1,19 @@
-
-
 Cheatsheet
 ==========
+
+## Raylib
+```cs
+    void TakeScreenshot(string fileName);                 // Takes a screenshot of current screen (filename extension defines format)
+    void SetConfigFlags(ConfigFlag flags);                // Setup init configuration flags (view FLAGS)
+    void OpenURL(string url);                             // Open URL with default system browser (if available)
+    void SetRandomSeed(int seed);                         // Set the seed for the random number generator
+    int GetRandomValue(int min, int max);                 // Get a random value between min and max (both included)
+    int* LoadRandomSequence(int count, int min, int max); // Load random values sequence, no values repeated
+    void UnloadRandomSequence(int* sequence);             // Unload random values sequence
+    void* MemAlloc(int size);                             // Internal memory allocator
+    void* MemRealloc(void *ptr, int size);                // Internal memory reallocator
+    void MemFree(void* ptr);                              // Internal memory free
+```
 
 ## Window
 ```cs 
@@ -55,18 +67,69 @@ Cheatsheet
     void DisableEventWaiting();                           // Disable waiting for events on EndDrawing(), automatic events polling
 ```
 
-## Cursor
+## Graphics
 ```cs
-    void Show();                                          // Shows cursor
-    void Hide();                                          // Hides cursor
-    bool IsHidden();                                      // Check if cursor is not visible
-    void Enable();                                        // Enables cursor (unlock cursor)
-    void Disable();                                       // Disables cursor (lock cursor)
-    bool IsOnScreen();                                    // Check if cursor is on the screen
+    void ClearBackground(Color color);                    // Set background color (framebuffer clear color)
+    void BeginDrawing();                                  // Setup canvas (framebuffer) to start drawing
+    void EndDrawing();                                    // End canvas drawing and swap buffers (double buffering)
+    void BeginMode2D(Camera2D camera);                    // Begin 2D mode with custom camera (2D)
+    void EndMode2D();                                     // Ends 2D mode with custom camera
+    void BeginMode3D(Camera3D camera);                    // Begin 3D mode with custom camera (3D)
+    void EndMode3D();                                     // Ends 3D mode and returns to default 2D orthographic mode
+    void BeginTextureMode(RenderTexture2D target);        // Begin drawing to render texture
+    void EndTextureMode();                                // Ends drawing to render texture
+    void BeginShaderMode(Shader shader);                  // Begin custom shader drawing
+    void EndShaderMode();                                 // End custom shader drawing (use default shader)
+    void BeginBlendMode(BlendMode mode);                  // Begin blending mode (alpha, additive, multiplied, subtract, custom)
+    void EndBlendMode();                                  // End blending mode (reset to default: alpha blending)
+    void BeginScissorMode(int x, int y, int width, int height);     // Begin scissor mode (define screen area for following drawing)
+    void EndScissorMode();                                // End scissor mode
+    void BeginVrStereoMode(VrStereoConfig config);        // Begin stereo rendering (requires VR simulator)
+    void EndVrStereoMode();                               // End stereo rendering (requires VR simulator)
+    void SwapScreenBuffer();                              // Swap back buffer with front buffer (screen drawing)
+```
+
+## Vr
+```cs
+    VrStereoConfig LoadVrStereoConfig(VrDeviceInfo device);    // Load VR stereo config for VR simulator device parameters
+    void UnloadVrStereoConfig(VrStereoConfig config);          // Unload VR stereo config
+```
+
+## Shader
+```cs
+    Shader Load(string vsFileName, string fsFileName);    // Load shader from files and bind default locations
+    Shader LoadFromMemory(string vsCode, string fsCode);  // Load shader from code strings and bind default locations
+    bool IsReady(Shader shader);                          // Check if a shader is ready
+    int GetLocation(Shader shader, string uniformName);   // Get shader uniform location
+    int GetLocationAttrib(Shader shader, string attribName);    // Get shader attribute location
+    void SetValue<T>(Shader shader, int locIndex, T value, ShaderUniformDataType uniformType);                  // Set shader uniform value
+    void SetValueV<T>(Shader shader, int locIndex, T[] value, ShaderUniformDataType uniformType, int count);    // Set shader uniform value vector
+    void SetValueMatrix(Shader shader, int locIndex, Matrix4x4 mat);        // Set shader uniform value (matrix 4x4)
+    void SetValueTexture(Shader shader, int locIndex, Texture2D texture);   // Set shader uniform value for texture (sampler2d)
+    void Unload(Shader shader);                           // Unload shader from GPU memory (VRAM)
+```
+
+## Camera
+```cs
+    void Update(ref Camera3D camera, CameraMode mode);                                     // Update camera position for selected mode
+    void UpdatePro(ref Camera3D camera, Vector3 movement, Vector3 rotation, float zoom);   // Update camera movement/rotation
+    Ray GetMouseRay(Vector2 mousePosition, Camera3D camera);                               // Get a ray trace from mouse position
+    Matrix4x4 GetMatrix(Camera3D camera);                                                  // Get camera transform matrix (view matrix)
+    Matrix4x4 GetMatrix2D(Camera2D camera);                                                // Get camera 2d transform matrix
+    Vector2 GetWorldToScreen(Vector3 position, Camera3D camera);                           // Get the screen space position for a 3d world space position
+    Vector2 GetScreenToWorld2D(Vector2 position, Camera2D camera);                         // Get the world space position for a 2d camera screen space position
+    Vector2 GetWorldToScreenEx(Vector3 position, Camera3D camera, int width, int height);  // Get size position for a 3d world space position
+    Vector2 GetWorldToScreen2D(Vector2 position, Camera2D camera);                         // Get the screen space position for a 2d camera world space position
 ```
 
 ## Input
 ```cs
+    void ShowCursor();                                    // Shows cursor
+    void HideCursor();                                    // Hides cursor
+    bool IsCursorHidden();                                // Check if cursor is not visible
+    void EnableCursor();                                  // Enables cursor (unlock cursor)
+    void DisableCursor();                                 // Disables cursor (lock cursor)
+    bool IsCursorOnScreen();                              // Check if cursor is on the screen
     bool IsKeyPressed(KeyboardKey key);                   // Check if a key has been pressed once
     bool IsKeyPressedRepeat(KeyboardKey key);             // Check if a key has been pressed again (Only PLATFORM_DESKTOP)
     bool IsKeyDown(KeyboardKey key);                      // Check if a key is being pressed
@@ -107,7 +170,23 @@ Cheatsheet
     void PollInputEvents();                               // Register all input events
 ```
 
-## Input
+## Time
+```cs
+    void SetTargetFPS(int fps);                           // Set target FPS (maximum)
+    float GetFrameTime();                                 // Get time in seconds for last frame drawn (delta time)
+    double GetTime();                                     // Get elapsed time in seconds since InitWindow()
+    int GetFPS();                                         // Get current FPS
+    void WaitTime(double seconds);                        // Wait for some time (halt program execution)
+```
+
+## Logger
+```cs
+    void TraceLog(TraceLogLevel logLevel, string text);   // Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR...)
+    void SetTraceLogLevel(TraceLogLevel logLevel);        // Set the current threshold (minimum) log level
+    void SetTraceLogCallback(delegate* unmanaged[Cdecl]<int, sbyte*, sbyte*, void> callback);    // Set custom trace log
+```
+
+## FileAccessor
 ```cs
     byte* LoadFileData(string fileName, uint* dataSize);  // Load file data as byte array (read)
     void UnloadFileData(byte* data);                      // Unload file data allocated by LoadFileData()
@@ -140,4 +219,16 @@ Cheatsheet
     byte* DecompressData(byte* compData, int compDataSize, int* dataSize);    // Decompress data (DEFLATE algorithm), memory must be MemFree()
     string EncodeDataBase64(byte* data, int dataSize, int* outputSize);       // Encode data to Base64 string, memory must be MemFree()
     byte* DecodeDataBase64(byte* data, int* outputSize);                      // Decode Base64 string data, memory must be MemFree()
+```
+
+## Automation
+```cs
+    AutomationEventList LoadAutomationEventList(string fileName);                  // Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS
+    void UnloadAutomationEventList(ref AutomationEventList list);                  // Unload automation events list from file
+    bool ExportAutomationEventList(AutomationEventList list, string fileName);     // Export automation events list as text file
+    void SetAutomationEventList(ref AutomationEventList list);                     // Set automation event list to record to
+    void SetAutomationEventBaseFrame(int frame);                                   // Set automation event internal base frame to start recording
+    void StartAutomationEventRecording();                                          // Start recording automation events (AutomationEventList must be set)
+    void StopAutomationEventRecording();                                           // Stop recording automation events
+    void PlayAutomationEvent(AutomationEvent event);                               // Play a recorded automation event
 ```
