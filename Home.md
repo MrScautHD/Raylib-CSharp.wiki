@@ -15,7 +15,7 @@ int GetRandomValue(int min, int max);                 // Get a random value betw
 int* LoadRandomSequence(int count, int min, int max); // Load random values sequence, no values repeated
 void UnloadRandomSequence(int* sequence);             // Unload random values sequence
 void* MemAlloc(int size);                             // Internal memory allocator
-void* MemRealloc(void *ptr, int size);                // Internal memory reallocator
+void* MemRealloc(void* ptr, int size);                // Internal memory reallocator
 void MemFree(void* ptr);                              // Internal memory free
 ```
 
