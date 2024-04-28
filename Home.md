@@ -426,7 +426,7 @@ Color ColorBrightness(Color color, float factor);                     // Get col
 Color ColorContrast(Color color, float contrast);                     // Get color with contrast correction, contrast values between -1.0f and 1.0f
 Color ColorAlpha(Color color, float alpha);                           // Get color with alpha applied, alpha goes from 0.0f to 1.0f
 Color ColorAlphaBlend(Color dst, Color src, Color tint);              // Get src alpha-blended into dst color with tint
-Color GetColor(unsigned int hexValue);                                // Get Color structure from hexadecimal value
+Color GetColor(int hexValue);                                // Get Color structure from hexadecimal value
 Color GetPixelColor(void* srcPtr, int format);                        // Get Color from a source pixel pointer of certain format
 void SetPixelColor(void* dstPtr, Color color, int format);            // Set color formatted into destination pixel pointer
 int GetPixelDataSize(int width, int height, int format);              // Get pixel data size in bytes for certain format
@@ -434,17 +434,217 @@ int GetPixelDataSize(int width, int height, int format);              // Get pix
 
 ## TextManager
 ```cs
+Font GetFontDefault();                                                                // Get the default Font
+Font LoadFont(string fileName);                                                       // Load font from file into GPU memory (VRAM)
+Font LoadFontEx(string fileName, int fontSize, int* codepoints, int codepointCount);  // Load font from file with extended parameters, use NULL for codepoints and 0 for codepointCount to load the default character set
+Font LoadFontFromImage(Image image, Color key, int firstChar);                        // Load font from Image (XNA style)
+Font LoadFontFromMemory(string fileType, byte* fileData, int dataSize, int fontSize, int* codepoints, int codepointCount);   // Load font from memory buffer, fileType refers to extension: i.e. '.ttf'
+bool IsFontReady(Font font);                                                          // Check if a font is ready
+GlyphInfo* LoadFontData(byte* fileData, int dataSize, int fontSize, int* codepoints, int codepointCount, int type);   // Load font data for further use
+Image GenImageFontAtlas(GlyphInfo* glyphs, Rectangle** glyphRecs, int glyphCount, int fontSize, int padding, int packMethod);   // Generate image font atlas using chars info
+void UnloadFontData(GlyphInfo* glyphs, int glyphCount);                               // Unload font chars info data (RAM)
+void UnloadFont(Font font);                                                           // Unload font from GPU memory (VRAM)
+bool ExportFontAsCode(Font font, string fileName);                                    // Export font as code file, returns true on success
 
+void DrawFPS(int posX, int posY);                                                     // Draw current FPS
+void DrawText(string text, int posX, int posY, int fontSize, Color color);            // Draw text (using default font)
+void DrawTextEx(Font font, string text, Vector2 position, float fontSize, float spacing, Color tint);                                    // Draw text using font and additional parameters
+void DrawTextPro(Font font, string text, Vector2 position, Vector2 origin, float rotation, float fontSize, float spacing, Color tint);   // Draw text using Font and pro parameters (rotation)
+void DrawTextCodepoint(Font font, int codepoint, Vector2 position, float fontSize, Color tint);                                          // Draw one character (codepoint)
+void DrawTextCodepoints(Font font, int* codepoints, int codepointCount, Vector2 position, float fontSize, float spacing, Color tint);    // Draw multiple character (codepoint)
+
+void SetTextLineSpacing(int spacing);                                                 // Set vertical line spacing when drawing with line-breaks
+int MeasureText(string text, int fontSize);                                           // Measure string width for default font
+Vector2 MeasureTextEx(Font font, string text, float fontSize, float spacing);         // Measure string size for Font
+int GetGlyphIndex(Font font, int codepoint);                                          // Get glyph index position in font for a codepoint (unicode character), fallback to '?' if not found
+GlyphInfo GetGlyphInfo(Font font, int codepoint);                                     // Get glyph font info data for a codepoint (unicode character), fallback to '?' if not found
+Rectangle GetGlyphAtlasRec(Font font, int codepoint);                                 // Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found
+
+string LoadUTF8(int* codepoints, int length);                // Load UTF-8 text encoded from codepoints array
+void UnloadUTF8(string text);                                // Unload UTF-8 text encoded from codepoints array
+int* LoadCodepoints(string text, int* count);                // Load all codepoints from a UTF-8 text string, codepoints count returned by parameter
+void UnloadCodepoints(int* codepoints);                      // Unload codepoints data from memory
+int GetCodepointCount(string text);                          // Get total number of codepoints in a UTF-8 encoded string
+int GetCodepoint(string text, int* codepointSize);           // Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+int GetCodepointNext(string text, int *codepointSize);       // Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+int GetCodepointPrevious(string text, int* codepointSize);   // Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+string CodepointToUTF8(int codepoint, int* utf8Size);        // Encode one codepoint into UTF-8 byte array (array length returned as parameter)
+
+int TextCopy(string dst, string src);                              // Copy one string to another, returns bytes copied
+bool TextIsEqual(string text1, string text2);                      // Check if two text string are equal
+int TextLength(string text);                                       // Get text length, checks for '\0' ending
+string TextFormat(string text, ...);                               // Text formatting with variables (sprintf() style)
+string TextSubtext(string text, int position, int length);         // Get a piece of a text string
+string TextReplace(string text, string replace, string by);        // Replace text string (WARNING: memory must be freed!)
+string TextInsert(string text, string insert, int position);       // Insert text in a position (WARNING: memory must be freed!)
+string TextJoin(sbyte** textList, int count, string delimiter);    // Join text strings with delimiter
+sbyte** TextSplit(string text, char delimiter, int* count);        // Split text into multiple strings
+void TextAppend(string text, string append, int* position);        // Append text at specific position and move cursor!
+int TextFindIndex(string text, string find);                       // Find first text occurrence within a string
+string TextToUpper(string text);                                   // Get upper case version of provided string
+string TextToLower(string text);                                   // Get lower case version of provided string
+string TextToPascal(string text);                                  // Get Pascal case notation version of provided string
+int TextToInteger(string text);                                    // Get integer value from text (negative values not supported)
 ```
 
 ## ModelManager
 ```cs
+void DrawLine3D(Vector3 startPos, Vector3 endPos, Color color);                                    // Draw a line in 3D world space
+void DrawPoint3D(Vector3 position, Color color);                                                   // Draw a point in 3D space, actually a small line
+void DrawCircle3D(Vector3 center, float radius, Vector3 rotationAxis, float rotationAngle, Color color);    // Draw a circle in 3D world space
+void DrawTriangle3D(Vector3 v1, Vector3 v2, Vector3 v3, Color color);                              // Draw a color-filled triangle (vertex in counter-clockwise order!)
+void DrawTriangleStrip3D(Vector3* points, int pointCount, Color color);                            // Draw a triangle strip defined by points
+void DrawCube(Vector3 position, float width, float height, float length, Color color);             // Draw cube
+void DrawCubeV(Vector3 position, Vector3 size, Color color);                                       // Draw cube (Vector version)
+void DrawCubeWires(Vector3 position, float width, float height, float length, Color color);        // Draw cube wires
+void DrawCubeWiresV(Vector3 position, Vector3 size, Color color);                                  // Draw cube wires (Vector version)
+void DrawSphere(Vector3 centerPos, float radius, Color color);                                     // Draw sphere
+void DrawSphereEx(Vector3 centerPos, float radius, int rings, int slices, Color color);            // Draw sphere with extended parameters
+void DrawSphereWires(Vector3 centerPos, float radius, int rings, int slices, Color color);         // Draw sphere wires
+void DrawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int slices, Color color);        // Draw a cylinder/cone
+void DrawCylinderEx(Vector3 startPos, Vector3 endPos, float startRadius, float endRadius, int sides, Color color);      // Draw a cylinder with base at startPos and top at endPos
+void DrawCylinderWires(Vector3 position, float radiusTop, float radiusBottom, float height, int slices, Color color);   // Draw a cylinder/cone wires
+void DrawCylinderWiresEx(Vector3 startPos, Vector3 endPos, float startRadius, float endRadius, int sides, Color color); // Draw a cylinder wires with base at startPos and top at endPos
+void DrawCapsule(Vector3 startPos, Vector3 endPos, float radius, int slices, int rings, Color color);                   // Draw a capsule with the center of its sphere caps at startPos and endPos
+void DrawCapsuleWires(Vector3 startPos, Vector3 endPos, float radius, int slices, int rings, Color color);              // Draw capsule wireframe with the center of its sphere caps at startPos and endPos
+void DrawPlane(Vector3 centerPos, Vector2 size, Color color);                                      // Draw a plane XZ
+void DrawRay(Ray ray, Color color);                                                                // Draw a ray line
+void DrawGrid(int slices, float spacing);                                                          // Draw a grid (centered at (0, 0, 0))
 
+Model LoadModel(string fileName);                                                     // Load model from files (meshes and materials)
+Model LoadModelFromMesh(Mesh mesh);                                                   // Load model from generated mesh (default material)
+bool IsModelReady(Model model);                                                       // Check if a model is ready
+void UnloadModel(Model model);                                                        // Unload model (including meshes) from memory (RAM and/or VRAM)
+BoundingBox GetModelBoundingBox(Model model);                                         // Compute model bounding box limits (considers all meshes)
+
+void DrawModel(Model model, Vector3 position, float scale, Color tint);               // Draw a model (with texture if set)
+void DrawModelEx(Model model, Vector3 position, Vector3 rotationAxis, float rotationAngle, Vector3 scale, Color tint);    // Draw a model with extended parameters
+void DrawModelWires(Model model, Vector3 position, float scale, Color tint);          // Draw a model wires (with texture if set)
+void DrawModelWiresEx(Model model, Vector3 position, Vector3 rotationAxis, float rotationAngle, Vector3 scale, Color tint);    // Draw a model wires (with texture if set) with extended parameters
+void DrawBoundingBox(BoundingBox box, Color color);                                   // Draw bounding box (wires)
+void DrawBillboard(Camera3D camera, Texture2D texture, Vector3 position, float size, Color tint);   // Draw a billboard texture
+void DrawBillboardRec(Camera3D camera, Texture2D texture, Rectangle source, Vector3 position, Vector2 size, Color tint);    // Draw a billboard texture defined by source
+void DrawBillboardPro(Camera3D camera, Texture2D texture, Rectangle source, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint); // Draw a billboard texture defined by source and rotation
+
+void UploadMesh(ref Mesh mesh, bool dynamic);                                         // Upload mesh vertex data in GPU and provide VAO/VBO ids
+void UpdateMeshBuffer(Mesh mesh, int index, void* data, int dataSize, int offset);    // Update mesh vertex data in GPU for a specific buffer index
+void UnloadMesh(Mesh mesh);                                                           // Unload mesh data from CPU and GPU
+void DrawMesh(Mesh mesh, Material material, Matrix4x4 transform);                     // Draw a 3d mesh with material and transform
+void DrawMeshInstanced(Mesh mesh, Material material, Matrix4x4* transforms, int instances);    // Draw multiple mesh instances with material and different transforms
+bool ExportMesh(Mesh mesh, string fileName);                                          // Export mesh data to file, returns true on success
+BoundingBox GetMeshBoundingBox(Mesh mesh);                                            // Compute mesh bounding box limits
+void GenMeshTangents(ref Mesh mesh);                                                  // Compute mesh tangents
+
+Mesh GenMeshPoly(int sides, float radius);                                            // Generate polygonal mesh
+Mesh GenMeshPlane(float width, float length, int resX, int resZ);                     // Generate plane mesh (with subdivisions)
+Mesh GenMeshCube(float width, float height, float length);                            // Generate cuboid mesh
+Mesh GenMeshSphere(float radius, int rings, int slices);                              // Generate sphere mesh (standard sphere)
+Mesh GenMeshHemiSphere(float radius, int rings, int slices);                          // Generate half-sphere mesh (no bottom cap)
+Mesh GenMeshCylinder(float radius, float height, int slices);                         // Generate cylinder mesh
+Mesh GenMeshCone(float radius, float height, int slices);                             // Generate cone/pyramid mesh
+Mesh GenMeshTorus(float radius, float size, int radSeg, int sides);                   // Generate torus mesh
+Mesh GenMeshKnot(float radius, float size, int radSeg, int sides);                    // Generate trefoil knot mesh
+Mesh GenMeshHeightmap(Image heightmap, Vector3 size);                                 // Generate heightmap mesh from image data
+Mesh GenMeshCubicmap(Image cubicmap, Vector3 cubeSize);                               // Generate cubes-based map mesh from image data
+
+Material* LoadMaterials(string fileName, out int materialCount);                      // Load materials from model file
+Material LoadMaterialDefault(void);                                                   // Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)
+bool IsMaterialReady(Material material);                                              // Check if a material is ready
+void UnloadMaterial(Material material);                                               // Unload material from GPU memory (VRAM)
+void SetMaterialTexture(ref Material material, int mapType, Texture2D texture);       // Set texture for a material map type (MATERIAL_MAP_DIFFUSE, MATERIAL_MAP_SPECULAR...)
+void SetModelMeshMaterial(ref Model model, int meshId, int materialId);               // Set material for a mesh
+
+ModelAnimation* LoadModelAnimations(string fileName, out int animCount);              // Load model animations from file
+void UpdateModelAnimation(Model model, ModelAnimation anim, int frame);               // Update model animation pose
+void UnloadModelAnimation(ModelAnimation anim);                                       // Unload animation data
+void UnloadModelAnimations(ModelAnimation* animations, int animCount);                // Unload animation array data
+bool IsModelAnimationValid(Model model, ModelAnimation anim);                         // Check model animation skeleton match
+
+bool CheckCollisionSpheres(Vector3 center1, float radius1, Vector3 center2, float radius2);   // Check collision between two spheres
+bool CheckCollisionBoxes(BoundingBox box1, BoundingBox box2);                                 // Check collision between two bounding boxes
+bool CheckCollisionBoxSphere(BoundingBox box, Vector3 center, float radius);                  // Check collision between box and sphere
+RayCollision GetRayCollisionSphere(Ray ray, Vector3 center, float radius);                    // Get collision info between ray and sphere
+RayCollision GetRayCollisionBox(Ray ray, BoundingBox box);                                    // Get collision info between ray and box
+RayCollision GetRayCollisionMesh(Ray ray, Mesh mesh, Matrix4x4 transform);                    // Get collision info between ray and mesh
+RayCollision GetRayCollisionTriangle(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3);            // Get collision info between ray and triangle
+RayCollision GetRayCollisionQuad(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3, Vector3 p4);    // Get collision info between ray and quad
 ```
 
 ## AudioManager
 ```cs
+void InitAudioDevice();                                         // Initialize audio device and context
+void CloseAudioDevice();                                        // Close the audio device and context
+bool IsAudioDeviceReady();                                      // Check if audio device has been initialized successfully
+void SetMasterVolume(float volume);                             // Set master volume (listener)
+float GetMasterVolume();                                        // Get master volume (listener)
 
+Wave LoadWave(string fileName);                                 // Load wave data from file
+Wave LoadWaveFromMemory(string fileType, byte* fileData, int dataSize);    // Load wave from memory buffer, fileType refers to extension: i.e. '.wav'
+bool IsWaveReady(Wave wave);                                    // Checks if wave data is ready
+Sound LoadSound(string fileName);                               // Load sound from file
+Sound LoadSoundFromWave(Wave wave);                             // Load sound from wave data
+Sound LoadSoundAlias(Sound source);                             // Create a new sound that shares the same sample data as the source sound, does not own the sound data
+bool IsSoundReady(Sound sound);                                 // Checks if a sound is ready
+void UpdateSound(Sound sound, void* data, int sampleCount);     // Update sound buffer with new data
+void UnloadWave(Wave wave);                                     // Unload wave data
+void UnloadSound(Sound sound);                                  // Unload sound
+void UnloadSoundAlias(Sound alias);                             // Unload a sound alias (does not deallocate sample data)
+bool ExportWave(Wave wave, string fileName);                    // Export wave data to file, returns true on success
+bool ExportWaveAsCode(Wave wave, string fileName);              // Export wave sample data to code (.h), returns true on success
+
+void PlaySound(Sound sound);                                    // Play a sound
+void StopSound(Sound sound);                                    // Stop playing a sound
+void PauseSound(Sound sound);                                   // Pause a sound
+void ResumeSound(Sound sound);                                  // Resume a paused sound
+bool IsSoundPlaying(Sound sound);                               // Check if a sound is currently playing
+void SetSoundVolume(Sound sound, float volume);                 // Set volume for a sound (1.0 is max level)
+void SetSoundPitch(Sound sound, float pitch);                   // Set pitch for a sound (1.0 is base level)
+void SetSoundPan(Sound sound, float pan);                       // Set pan for a sound (0.5 is center)
+Wave WaveCopy(Wave wave);                                       // Copy a wave to a new wave
+void WaveCrop(ref Wave wave, int initSample, int finalSample);  // Crop a wave to defined samples range
+void WaveFormat(ref Wave wave, int sampleRate, int sampleSize, int channels);   // Convert wave data to desired format
+float* LoadWaveSamples(Wave wave);                              // Load samples data from wave as a 32bit float data array
+void UnloadWaveSamples(float* samples);                         // Unload samples data loaded with LoadWaveSamples()
+
+Music LoadMusicStream(string fileName);                    // Load music stream from file
+Music LoadMusicStreamFromMemory(string fileType, byte* data, int dataSize);   // Load music stream from data
+bool IsMusicReady(Music music);                                 // Checks if a music stream is ready
+void UnloadMusicStream(Music music);                            // Unload music stream
+void PlayMusicStream(Music music);                              // Start music playing
+bool IsMusicStreamPlaying(Music music);                         // Check if music is playing
+void UpdateMusicStream(Music music);                            // Updates buffers for music streaming
+void StopMusicStream(Music music);                              // Stop music playing
+void PauseMusicStream(Music music);                             // Pause music playing
+void ResumeMusicStream(Music music);                            // Resume playing paused music
+void SeekMusicStream(Music music, float position);              // Seek music to a position (in seconds)
+void SetMusicVolume(Music music, float volume);                 // Set volume for music (1.0 is max level)
+void SetMusicPitch(Music music, float pitch);                   // Set pitch for a music (1.0 is base level)
+void SetMusicPan(Music music, float pan);                       // Set pan for a music (0.5 is center)
+float GetMusicTimeLength(Music music);                          // Get music time length (in seconds)
+float GetMusicTimePlayed(Music music);                          // Get current music time played (in seconds)
+
+// AudioStream management functions
+AudioStream LoadAudioStream(int sampleRate, int sampleSize, int channels); // Load audio stream (to stream raw audio pcm data)
+bool IsAudioStreamReady(AudioStream stream);                    // Checks if an audio stream is ready
+void UnloadAudioStream(AudioStream stream);                     // Unload audio stream and free memory
+void UpdateAudioStream(AudioStream stream, void* data, int frameCount); // Update audio stream buffers with data
+bool IsAudioStreamProcessed(AudioStream stream);                // Check if any audio stream buffers requires refill
+void PlayAudioStream(AudioStream stream);                       // Play audio stream
+void PauseAudioStream(AudioStream stream);                      // Pause audio stream
+void ResumeAudioStream(AudioStream stream);                     // Resume audio stream
+bool IsAudioStreamPlaying(AudioStream stream);                  // Check if audio stream is playing
+void StopAudioStream(AudioStream stream);                       // Stop audio stream
+void SetAudioStreamVolume(AudioStream stream, float volume);    // Set volume for audio stream (1.0 is max level)
+void SetAudioStreamPitch(AudioStream stream, float pitch);      // Set pitch for audio stream (1.0 is base level)
+void SetAudioStreamPan(AudioStream stream, float pan);          // Set pan for audio stream (0.5 is centered)
+void SetAudioStreamBufferSizeDefault(int size);                 // Default size for new audio streams
+void SetAudioStreamCallback(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> callback);    // Audio thread callback to request new data
+
+void AttachAudioStreamProcessor(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Attach audio stream processor to stream, receives the samples as <float>s
+void DetachAudioStreamProcessor(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Detach audio stream processor from stream
+
+void AttachAudioMixedProcessor(delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Attach audio stream processor to the entire audio pipeline, receives the samples as <float>s
+void DetachAudioMixedProcessor(delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Detach audio stream processor from the entire audio pipeline
 ```
 
 ## Structs
