@@ -108,8 +108,8 @@ Shader LoadFromMemory(string vsCode, string fsCode);  // Load shader from code s
 bool IsReady(Shader shader);                          // Check if a shader is ready
 int GetLocation(Shader shader, string uniformName);   // Get shader uniform location
 int GetLocationAttrib(Shader shader, string attribName);    // Get shader attribute location
-void SetValue<T>(Shader shader, int locIndex, T value, ShaderUniformDataType uniformType);                  // Set shader uniform value
-void SetValueV<T>(Shader shader, int locIndex, T[] value, ShaderUniformDataType uniformType, int count);    // Set shader uniform value vector
+void SetValue<T>(Shader shader, int locIndex, T value, ShaderUniformDataType uniformType);       // Set shader uniform value
+void SetValueV<T>(Shader shader, int locIndex, T[] value, ShaderUniformDataType uniformType);    // Set shader uniform value vector
 void SetValueMatrix(Shader shader, int locIndex, Matrix4x4 mat);        // Set shader uniform value (matrix 4x4)
 void SetValueTexture(Shader shader, int locIndex, Texture2D texture);   // Set shader uniform value for texture (sampler2d)
 void Unload(Shader shader);                           // Unload shader from GPU memory (VRAM)
