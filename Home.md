@@ -193,9 +193,9 @@ void WaitTime(double seconds);                        // Wait for some time (hal
 
 ## Logger
 ```cs
+void Init();                                          // Initialize logger (custom logger)
 void TraceLog(TraceLogLevel logLevel, string text);   // Show trace log messages (LOG_DEBUG, LOG_INFO, LOG_WARNING, LOG_ERROR...)
 void SetTraceLogLevel(TraceLogLevel logLevel);        // Set the current threshold (minimum) log level
-void SetTraceLogCallback(delegate* unmanaged[Cdecl]<int, sbyte*, sbyte*, void> callback);    // Set custom trace log
 ```
 
 ## FileManager
