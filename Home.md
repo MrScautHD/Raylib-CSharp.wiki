@@ -64,8 +64,8 @@ int GetMonitorHeight(int monitor);                    // Get specified monitor h
 int GetMonitorPhysicalWidth(int monitor);             // Get specified monitor physical width in millimetres
 int GetMonitorPhysicalHeight(int monitor);            // Get specified monitor physical height in millimetres
 int GetMonitorRefreshRate(int monitor);               // Get specified monitor refresh rate
-Vector2 GetWindowPosition();                          // Get window position XY on monitor
-Vector2 GetWindowScaleDPI();                          // Get window scale DPI factor
+Vector2 GetPosition();                                // Get window position XY on monitor
+Vector2 GetScaleDPI();                                // Get window scale DPI factor
 string GetMonitorName(int monitor);                   // Get the human-readable, UTF-8 encoded name of the specified monitor
 void SetClipboardText(string text);                   // Set clipboard text content
 string GetClipboardText();                            // Get clipboard text content
@@ -97,8 +97,8 @@ void SwapScreenBuffer();                              // Swap back buffer with f
 
 ## VrManager
 ```cs
-VrStereoConfig LoadVrStereoConfig(VrDeviceInfo device);    // Load VR stereo config for VR simulator device parameters
-void UnloadVrStereoConfig(VrStereoConfig config);          // Unload VR stereo config
+VrStereoConfig LoadStereoConfig(VrDeviceInfo device);  // Load VR stereo config for VR simulator device parameters
+void UnloadStereoConfig(VrStereoConfig config);        // Unload VR stereo config
 ```
 
 ## ShaderManager
