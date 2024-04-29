@@ -103,26 +103,26 @@ void UnloadStereoConfig(VrStereoConfig config);        // Unload VR stereo confi
 
 ## ShaderManager
 ```cs
-Shader Load(string vsFileName, string fsFileName);    // Load shader from files and bind default locations
-Shader LoadFromMemory(string vsCode, string fsCode);  // Load shader from code strings and bind default locations
-bool IsReady(Shader shader);                          // Check if a shader is ready
-int GetLocation(Shader shader, string uniformName);   // Get shader uniform location
-int GetLocationAttrib(Shader shader, string attribName);    // Get shader attribute location
-void SetValue<T>(Shader shader, int locIndex, T value, ShaderUniformDataType uniformType);       // Set shader uniform value
-void SetValueV<T>(Shader shader, int locIndex, T[] value, ShaderUniformDataType uniformType);    // Set shader uniform value vector
-void SetValueMatrix(Shader shader, int locIndex, Matrix4x4 mat);        // Set shader uniform value (matrix 4x4)
-void SetValueTexture(Shader shader, int locIndex, Texture2D texture);   // Set shader uniform value for texture (sampler2d)
-void Unload(Shader shader);                           // Unload shader from GPU memory (VRAM)
+Shader LoadShader(string vsFileName, string fsFileName);    // Load shader from files and bind default locations
+Shader LoadShaderFromMemory(string vsCode, string fsCode);  // Load shader from code strings and bind default locations
+bool IsShaderReady(Shader shader);                          // Check if a shader is ready
+int GetShaderLocation(Shader shader, string uniformName);   // Get shader uniform location
+int GetShaderLocationAttrib(Shader shader, string attribName);    // Get shader attribute location
+void SetShaderValue<T>(Shader shader, int locIndex, T value, ShaderUniformDataType uniformType);       // Set shader uniform value
+void SetShaderValueV<T>(Shader shader, int locIndex, T[] value, ShaderUniformDataType uniformType);    // Set shader uniform value vector
+void SetShaderValueMatrix(Shader shader, int locIndex, Matrix4x4 mat);        // Set shader uniform value (matrix 4x4)
+void SetShaderValueTexture(Shader shader, int locIndex, Texture2D texture);   // Set shader uniform value for texture (sampler2d)
+void UnloadShader(Shader shader);                           // Unload shader from GPU memory (VRAM)
 ```
 
 ## CameraManager
 ```cs
-void Update(ref Camera3D camera, CameraMode mode);                                     // Update camera position for selected mode
-void UpdatePro(ref Camera3D camera, Vector3 movement, Vector3 rotation, float zoom);   // Update camera movement/rotation
+void UpdateCamera(ref Camera3D camera, CameraMode mode);                                     // Update camera position for selected mode
+void UpdateCameraPro(ref Camera3D camera, Vector3 movement, Vector3 rotation, float zoom);   // Update camera movement/rotation
 
 Ray GetMouseRay(Vector2 mousePosition, Camera3D camera);                               // Get a ray trace from mouse position
-Matrix4x4 GetMatrix(Camera3D camera);                                                  // Get camera transform matrix (view matrix)
-Matrix4x4 GetMatrix2D(Camera2D camera);                                                // Get camera 2d transform matrix
+Matrix4x4 GetCameraMatrix(Camera3D camera);                                                  // Get camera transform matrix (view matrix)
+Matrix4x4 GetCameraMatrix2D(Camera2D camera);                                                // Get camera 2d transform matrix
 Vector2 GetWorldToScreen(Vector3 position, Camera3D camera);                           // Get the screen space position for a 3d world space position
 Vector2 GetScreenToWorld2D(Vector2 position, Camera2D camera);                         // Get the world space position for a 2d camera screen space position
 Vector2 GetWorldToScreenEx(Vector3 position, Camera3D camera, int width, int height);  // Get size position for a 3d world space position
@@ -200,9 +200,9 @@ void SetTraceLogLevel(TraceLogLevel logLevel);        // Set the current thresho
 
 ## FileManager
 ```cs
-byte* LoadFileData(string fileName, uint* dataSize);  // Load file data as byte array (read)
-void UnloadFileData(byte* data);                      // Unload file data allocated by LoadFileData()
-bool SaveFileData(string fileName, void* data, uint dataSize);        // Save data to file from byte array (write), returns true on success
+byte* LoadFileData(string fileName, int* dataSize);    // Load file data as byte array (read)
+void UnloadFileData(byte* data);                       // Unload file data allocated by LoadFileData()
+bool SaveFileData(string fileName, byte* data, int dataSize);         // Save data to file from byte array (write), returns true on success
 bool ExportDataAsCode(byte* data, int dataSize, string fileName);     // Export data to code (.h), returns true on success
 string LoadFileText(string fileName);                 // Load text data from file (read), returns a '\0' terminated string
 void UnloadFileText(string text);                     // Unload file text data allocated by LoadFileText()
@@ -243,7 +243,7 @@ void SetAutomationEventList(ref AutomationEventList list);                     /
 void SetAutomationEventBaseFrame(int frame);                                   // Set automation event internal base frame to start recording
 void StartAutomationEventRecording();                                          // Start recording automation events (AutomationEventList must be set)
 void StopAutomationEventRecording();                                           // Stop recording automation events
-void PlayAutomationEvent(AutomationEvent event);                               // Play a recorded automation event
+void PlayAutomationEvent(AutomationEvent automationEvent);                     // Play a recorded automation event
 ```
 
 ## ShapeManager
@@ -623,7 +623,6 @@ void SetMusicPan(Music music, float pan);                       // Set pan for a
 float GetMusicTimeLength(Music music);                          // Get music time length (in seconds)
 float GetMusicTimePlayed(Music music);                          // Get current music time played (in seconds)
 
-// AudioStream management functions
 AudioStream LoadAudioStream(int sampleRate, int sampleSize, int channels); // Load audio stream (to stream raw audio pcm data)
 bool IsAudioStreamReady(AudioStream stream);                    // Checks if an audio stream is ready
 void UnloadAudioStream(AudioStream stream);                     // Unload audio stream and free memory
