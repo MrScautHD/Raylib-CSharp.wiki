@@ -200,8 +200,8 @@ void SetTraceLogLevel(TraceLogLevel logLevel);        // Set the current thresho
 
 ## FileManager
 ```cs
-byte* LoadFileData(string fileName, int* dataSize);    // Load file data as byte array (read)
-void UnloadFileData(byte* data);                       // Unload file data allocated by LoadFileData()
+byte* LoadFileData(string fileName, int* dataSize);   // Load file data as byte array (read)
+void UnloadFileData(byte* data);                      // Unload file data allocated by LoadFileData()
 bool SaveFileData(string fileName, byte* data, int dataSize);         // Save data to file from byte array (write), returns true on success
 bool ExportDataAsCode(byte* data, int dataSize, string fileName);     // Export data to code (.h), returns true on success
 string LoadFileText(string fileName);                 // Load text data from file (read), returns a '\0' terminated string
