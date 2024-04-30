@@ -97,8 +97,8 @@ void SwapScreenBuffer();                              // Swap back buffer with f
 
 ## VrManager
 ```cs
-VrStereoConfig LoadStereoConfig(VrDeviceInfo device);  // Load VR stereo config for VR simulator device parameters
-void UnloadStereoConfig(VrStereoConfig config);        // Unload VR stereo config
+VrStereoConfig LoadVrStereoConfig(VrDeviceInfo device);  // Load VR stereo config for VR simulator device parameters
+void UnloadVrStereoConfig(VrStereoConfig config);        // Unload VR stereo config
 ```
 
 ## ShaderManager
