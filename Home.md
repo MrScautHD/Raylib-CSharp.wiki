@@ -410,19 +410,19 @@ bool CheckCollisionPointLine(Vector2 point, Vector2 p1, Vector2 p2, int threshol
 Rectangle GetCollisionRec(Rectangle rec1, Rectangle rec2);                                         // Get collision rectangle for two rectangles collision
 ```
 
-## TextureManager
+## ImageManager
 ```cs
 Image LoadImage(string fileName);                                                                  // Load image from file into CPU memory (RAM)
 Image LoadImageRaw(string fileName, int width, int height, int format, int headerSize);            // Load image from RAW file data
 Image LoadImageSvg(string fileName, int width, int height);                                        // Load image from SVG file data or string with specified size
-Image LoadImageAnim(string fileName, int* frames);                                                 // Load image sequence from file (frames appended to image.data)
+Image LoadImageAnim(string fileName, out int frames);                                                 // Load image sequence from file (frames appended to image.data)
 Image LoadImageFromMemory(string fileType, byte* fileData, int dataSize);                          // Load image from memory buffer, fileType refers to extension: i.e. '.png'
 Image LoadImageFromTexture(Texture2D texture);                                                     // Load image from GPU texture data
 Image LoadImageFromScreen();                                                                       // Load image from screen buffer and (screenshot)
 bool IsImageReady(Image image);                                                                    // Check if an image is ready
 void UnloadImage(Image image);                                                                     // Unload image from CPU memory (RAM)
 bool ExportImage(Image image, string fileName);                                                    // Export image data to file, returns true on success
-char* ExportImageToMemory(Image image, string fileType, int* fileSize);                            // Export image to memory buffer
+string ExportImageToMemory(Image image, string fileType, out int fileSize);                            // Export image to memory buffer
 bool ExportImageAsCode(Image image, string fileName);                                              // Export image as code file defining an array of bytes, returns true on success
 
 Image GenImageColor(int width, int height, Color color);                                           // Generate image: plain color
@@ -486,7 +486,10 @@ void ImageDrawRectangleLines(ref Image dst, Rectangle rec, int thick, Color colo
 void ImageDraw(ref Image dst, Image src, Rectangle srcRec, Rectangle dstRec, Color tint);          // Draw a source image within a destination image (tint applied to source)
 void ImageDrawText(ref Image dst, string text, int posX, int posY, int fontSize, Color color);     // Draw text (using default font) within an image (destination)
 void ImageDrawTextEx(ref Image dst, Font font, string text, Vector2 position, float fontSize, float spacing, Color tint);    // Draw text (custom sprite font) within an image (destination)
+```
 
+## TextureManager
+```cs
 Texture2D LoadTexture(strin fileName);                                                             // Load texture from file into GPU memory (VRAM)
 Texture2D LoadTextureFromImage(Image image);                                                       // Load texture from image data
 TextureCubemap LoadTextureCubemap(Image image, int layout);                                        // Load cubemap from image, multiple image cubemap layouts supported
@@ -508,7 +511,10 @@ void DrawTextureEx(Texture2D texture, Vector2 position, float rotation, float sc
 void DrawTextureRec(Texture2D texture, Rectangle source, Vector2 position, Color tint);            // Draw a part of a texture defined by a rectangle
 void DrawTexturePro(Texture2D texture, Rectangle source, Rectangle dest, Vector2 origin, float rotation, Color tint);    // Draw a part of a texture defined by a rectangle with 'pro' parameters
 void DrawTextureNPatch(Texture2D texture, NPatchInfo nPatchInfo, Rectangle dest, Vector2 origin, float rotation, Color tint);    // Draws a texture (or part of it) that stretches or shrinks nicely
+```
 
+## ColorManager
+```cs
 Color Fade(Color color, float alpha);                                 // Get color with alpha applied, alpha goes from 0.0f to 1.0f
 int ColorToInt(Color color);                                          // Get hexadecimal value for a Color
 Vector4 ColorNormalize(Color color);                                  // Get Color normalized as float [0..1]
