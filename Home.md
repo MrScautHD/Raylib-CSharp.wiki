@@ -257,7 +257,7 @@ void SetMasterVolume(float volume);                  // Set master volume (liste
 float GetMasterVolume();                             // Get master volume (listener)
 ```
 
-## Wave Manager
+## WaveManager
 ```cs
 Wave LoadWave(string fileName);                                 // Load wave data from file
 Wave LoadWaveFromMemory(string fileType, byte* fileData, int dataSize);    // Load wave from memory buffer, fileType refers to extension: i.e. '.wav'
@@ -273,7 +273,7 @@ float* LoadWaveSamples(Wave wave);                              // Load samples 
 void UnloadWaveSamples(float* samples);                         // Unload samples data loaded with LoadWaveSamples()
 ```
 
-## Sound Manager
+## SoundManager
 ```csharp
 Sound LoadSound(string fileName);                               // Load sound from file
 Sound LoadSoundFromWave(Wave wave);                             // Load sound from wave data
@@ -293,7 +293,7 @@ void SetSoundPitch(Sound sound, float pitch);                   // Set pitch for
 void SetSoundPan(Sound sound, float pan);                       // Set pan for a sound (0.5 is center)
 ```
 
-## Music Manager
+## MusicManager
 ```cs
 Music LoadMusicStream(string fileName);                         // Load music stream from file
 Music LoadMusicStreamFromMemory(string fileType, byte* data, int dataSize);    // Load music stream from data
@@ -314,7 +314,7 @@ float GetMusicTimeLength(Music music);                          // Get music tim
 float GetMusicTimePlayed(Music music);                          // Get current music time played (in seconds)
 ```
 
-## Audio Stream Manager
+## AudioStreamManager
 ```cs
 AudioStream LoadAudioStream(int sampleRate, int sampleSize, int channels);   // Load audio stream (to stream raw audio pcm data)
 bool IsAudioStreamReady(AudioStream stream);                    // Checks if an audio stream is ready
@@ -581,8 +581,43 @@ string TextToPascal(string text);                                  // Get Pascal
 int TextToInteger(string text);                                    // Get integer value from text (negative values not supported)
 ```
 
+## MeshManager
+```cs
+void UploadMesh(ref Mesh mesh, bool dynamic);                                         // Upload mesh vertex data in GPU and provide VAO/VBO ids
+void UpdateMeshBuffer(Mesh mesh, int index, void* data, int dataSize, int offset);    // Update mesh vertex data in GPU for a specific buffer index
+void UnloadMesh(Mesh mesh);                                                           // Unload mesh data from CPU and GPU
+void DrawMesh(Mesh mesh, Material material, Matrix4x4 transform);                     // Draw a 3d mesh with material and transform
+void DrawMeshInstanced(Mesh mesh, Material material, Matrix4x4* transforms, int instances);    // Draw multiple mesh instances with material and different transforms
+bool ExportMesh(Mesh mesh, string fileName);                                          // Export mesh data to file, returns true on success
+BoundingBox GetMeshBoundingBox(Mesh mesh);                                            // Compute mesh bounding box limits
+void GenMeshTangents(ref Mesh mesh);                                                  // Compute mesh tangents
+
+Mesh GenMeshPoly(int sides, float radius);                                            // Generate polygonal mesh
+Mesh GenMeshPlane(float width, float length, int resX, int resZ);                     // Generate plane mesh (with subdivisions)
+Mesh GenMeshCube(float width, float height, float length);                            // Generate cuboid mesh
+Mesh GenMeshSphere(float radius, int rings, int slices);                              // Generate sphere mesh (standard sphere)
+Mesh GenMeshHemiSphere(float radius, int rings, int slices);                          // Generate half-sphere mesh (no bottom cap)
+Mesh GenMeshCylinder(float radius, float height, int slices);                         // Generate cylinder mesh
+Mesh GenMeshCone(float radius, float height, int slices);                             // Generate cone/pyramid mesh
+Mesh GenMeshTorus(float radius, float size, int radSeg, int sides);                   // Generate torus mesh
+Mesh GenMeshKnot(float radius, float size, int radSeg, int sides);                    // Generate trefoil knot mesh
+Mesh GenMeshHeightmap(Image heightmap, Vector3 size);                                 // Generate heightmap mesh from image data
+Mesh GenMeshCubicmap(Image cubicmap, Vector3 cubeSize);                               // Generate cubes-based map mesh from image data
+```
+
 ## ModelManager
 ```cs
+Model LoadModel(string fileName);                                                     // Load model from files (meshes and materials)
+Model LoadModelFromMesh(Mesh mesh);                                                   // Load model from generated mesh (default material)
+bool IsModelReady(Model model);                                                       // Check if a model is ready
+void UnloadModel(Model model);                                                        // Unload model (including meshes) from memory (RAM and/or VRAM)
+BoundingBox GetModelBoundingBox(Model model);                                         // Compute model bounding box limits (considers all meshes)
+void SetModelMeshMaterial(ref Model model, int meshId, int materialId);               // Set material for a mesh
+void SetMaterialShader(ref Model model, int materialIndex, Shader shader);                                     // Sets the shader for a specific material in the model.
+void SetMaterialTexture(ref Model model, int materialIndex, MaterialMapIndex mapIndex, Texture2D texture);     // Sets the texture of a material map in a model.
+void SetMaterialColor(ref Model model, int materialIndex, MaterialMapIndex mapIndex, Color color);             // Sets the color of a material map for a specific model.
+void SetMaterialValue(ref Model model, int materialIndex, MaterialMapIndex mapIndex, float value);             // Sets the value of a material map in a model.
+
 void DrawLine3D(Vector3 startPos, Vector3 endPos, Color color);                                    // Draw a line in 3D world space
 void DrawPoint3D(Vector3 position, Color color);                                                   // Draw a point in 3D space, actually a small line
 void DrawCircle3D(Vector3 center, float radius, Vector3 rotationAxis, float rotationAngle, Color color);    // Draw a circle in 3D world space
@@ -605,12 +640,6 @@ void DrawPlane(Vector3 centerPos, Vector2 size, Color color);                   
 void DrawRay(Ray ray, Color color);                                                                // Draw a ray line
 void DrawGrid(int slices, float spacing);                                                          // Draw a grid (centered at (0, 0, 0))
 
-Model LoadModel(string fileName);                                                     // Load model from files (meshes and materials)
-Model LoadModelFromMesh(Mesh mesh);                                                   // Load model from generated mesh (default material)
-bool IsModelReady(Model model);                                                       // Check if a model is ready
-void UnloadModel(Model model);                                                        // Unload model (including meshes) from memory (RAM and/or VRAM)
-BoundingBox GetModelBoundingBox(Model model);                                         // Compute model bounding box limits (considers all meshes)
-
 void DrawModel(Model model, Vector3 position, float scale, Color tint);               // Draw a model (with texture if set)
 void DrawModelEx(Model model, Vector3 position, Vector3 rotationAxis, float rotationAngle, Vector3 scale, Color tint);    // Draw a model with extended parameters
 void DrawModelWires(Model model, Vector3 position, float scale, Color tint);          // Draw a model wires (with texture if set)
@@ -620,40 +649,6 @@ void DrawBillboard(Camera3D camera, Texture2D texture, Vector3 position, float s
 void DrawBillboardRec(Camera3D camera, Texture2D texture, Rectangle source, Vector3 position, Vector2 size, Color tint);    // Draw a billboard texture defined by source
 void DrawBillboardPro(Camera3D camera, Texture2D texture, Rectangle source, Vector3 position, Vector3 up, Vector2 size, Vector2 origin, float rotation, Color tint); // Draw a billboard texture defined by source and rotation
 
-void UploadMesh(ref Mesh mesh, bool dynamic);                                         // Upload mesh vertex data in GPU and provide VAO/VBO ids
-void UpdateMeshBuffer(Mesh mesh, int index, void* data, int dataSize, int offset);    // Update mesh vertex data in GPU for a specific buffer index
-void UnloadMesh(Mesh mesh);                                                           // Unload mesh data from CPU and GPU
-void DrawMesh(Mesh mesh, Material material, Matrix4x4 transform);                     // Draw a 3d mesh with material and transform
-void DrawMeshInstanced(Mesh mesh, Material material, Matrix4x4* transforms, int instances);    // Draw multiple mesh instances with material and different transforms
-bool ExportMesh(Mesh mesh, string fileName);                                          // Export mesh data to file, returns true on success
-BoundingBox GetMeshBoundingBox(Mesh mesh);                                            // Compute mesh bounding box limits
-void GenMeshTangents(ref Mesh mesh);                                                  // Compute mesh tangents
-
-Mesh GenMeshPoly(int sides, float radius);                                            // Generate polygonal mesh
-Mesh GenMeshPlane(float width, float length, int resX, int resZ);                     // Generate plane mesh (with subdivisions)
-Mesh GenMeshCube(float width, float height, float length);                            // Generate cuboid mesh
-Mesh GenMeshSphere(float radius, int rings, int slices);                              // Generate sphere mesh (standard sphere)
-Mesh GenMeshHemiSphere(float radius, int rings, int slices);                          // Generate half-sphere mesh (no bottom cap)
-Mesh GenMeshCylinder(float radius, float height, int slices);                         // Generate cylinder mesh
-Mesh GenMeshCone(float radius, float height, int slices);                             // Generate cone/pyramid mesh
-Mesh GenMeshTorus(float radius, float size, int radSeg, int sides);                   // Generate torus mesh
-Mesh GenMeshKnot(float radius, float size, int radSeg, int sides);                    // Generate trefoil knot mesh
-Mesh GenMeshHeightmap(Image heightmap, Vector3 size);                                 // Generate heightmap mesh from image data
-Mesh GenMeshCubicmap(Image cubicmap, Vector3 cubeSize);                               // Generate cubes-based map mesh from image data
-
-Material* LoadMaterials(string fileName, out int materialCount);                      // Load materials from model file
-Material LoadMaterialDefault(void);                                                   // Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)
-bool IsMaterialReady(Material material);                                              // Check if a material is ready
-void UnloadMaterial(Material material);                                               // Unload material from GPU memory (VRAM)
-void SetMaterialTexture(ref Material material, int mapType, Texture2D texture);       // Set texture for a material map type (MATERIAL_MAP_DIFFUSE, MATERIAL_MAP_SPECULAR...)
-void SetModelMeshMaterial(ref Model model, int meshId, int materialId);               // Set material for a mesh
-
-ModelAnimation* LoadModelAnimations(string fileName, out int animCount);              // Load model animations from file
-void UpdateModelAnimation(Model model, ModelAnimation anim, int frame);               // Update model animation pose
-void UnloadModelAnimation(ModelAnimation anim);                                       // Unload animation data
-void UnloadModelAnimations(ModelAnimation* animations, int animCount);                // Unload animation array data
-bool IsModelAnimationValid(Model model, ModelAnimation anim);                         // Check model animation skeleton match
-
 bool CheckCollisionSpheres(Vector3 center1, float radius1, Vector3 center2, float radius2);   // Check collision between two spheres
 bool CheckCollisionBoxes(BoundingBox box1, BoundingBox box2);                                 // Check collision between two bounding boxes
 bool CheckCollisionBoxSphere(BoundingBox box, Vector3 center, float radius);                  // Check collision between box and sphere
@@ -662,6 +657,27 @@ RayCollision GetRayCollisionBox(Ray ray, BoundingBox box);                      
 RayCollision GetRayCollisionMesh(Ray ray, Mesh mesh, Matrix4x4 transform);                    // Get collision info between ray and mesh
 RayCollision GetRayCollisionTriangle(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3);            // Get collision info between ray and triangle
 RayCollision GetRayCollisionQuad(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3, Vector3 p4);    // Get collision info between ray and quad
+```
+
+## ModelAnimationManager
+```cs
+ModelAnimation* LoadModelAnimations(string fileName, out int animCount);              // Load model animations from file
+void UpdateModelAnimation(Model model, ModelAnimation anim, int frame);               // Update model animation pose
+void UnloadModelAnimation(ModelAnimation anim);                                       // Unload animation data
+void UnloadModelAnimations(ModelAnimation* animations, int animCount);                // Unload animation array data
+bool IsModelAnimationValid(Model model, ModelAnimation anim);                         // Check model animation skeleton match
+```
+
+## MaterialManager
+```cs
+Material* LoadMaterials(string fileName, out int materialCount);                      // Load materials from model file
+Material LoadMaterialDefault();                                                       // Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)
+bool IsMaterialReady(Material material);                                              // Check if a material is ready
+void UnloadMaterial(Material material);                                               // Unload material from GPU memory (VRAM)
+void SetMaterialShader(ref Material material, MaterialMapIndex mapIndex, Shader shader);      // Set the shader for a material.
+void SetMaterialTexture(ref Material material, MaterialMapIndex mapIndex, Texture2D texture);     // Sets the texture for a specific material map.
+void SetMaterialColor(ref Material material, MaterialMapIndex mapIndex, Color color);       // Sets the color of a specific material map.
+void SetMaterialValue(ref Material material, MaterialMapIndex mapIndex, float value);       // Sets the value of a specific map in a material.
 ```
 
 ## Structs
