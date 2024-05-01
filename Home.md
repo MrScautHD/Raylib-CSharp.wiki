@@ -405,7 +405,7 @@ bool CheckCollisionPointRec(Vector2 point, Rectangle rec);                      
 bool CheckCollisionPointCircle(Vector2 point, Vector2 center, float radius);                       // Check if point is inside circle
 bool CheckCollisionPointTriangle(Vector2 point, Vector2 p1, Vector2 p2, Vector2 p3);               // Check if point is inside a triangle
 bool CheckCollisionPointPoly(Vector2 point, Vector2* points, int pointCount);                      // Check if point is within a polygon described by array of vertices
-bool CheckCollisionLines(Vector2 startPos1, Vector2 endPos1, Vector2 startPos2, Vector2 endPos2, Vector2* collisionPoint);    // Check the collision between two lines defined by two points each, returns collision point by reference
+bool CheckCollisionLines(Vector2 startPos1, Vector2 endPos1, Vector2 startPos2, Vector2 endPos2, ref Vector2 collisionPoint);    // Check the collision between two lines defined by two points each, returns collision point by reference
 bool CheckCollisionPointLine(Vector2 point, Vector2 p1, Vector2 p2, int threshold);                // Check if point belongs to line created between two points [p1] and [p2] with defined margin in pixels [threshold]
 Rectangle GetCollisionRec(Rectangle rec1, Rectangle rec2);                                         // Get collision rectangle for two rectangles collision
 ```
@@ -554,26 +554,26 @@ int GetGlyphIndex(Font font, int codepoint);                                    
 GlyphInfo GetGlyphInfo(Font font, int codepoint);                                     // Get glyph font info data for a codepoint (unicode character), fallback to '?' if not found
 Rectangle GetGlyphAtlasRec(Font font, int codepoint);                                 // Get glyph rectangle in font atlas for a codepoint (unicode character), fallback to '?' if not found
 
-string LoadUTF8(int* codepoints, int length);                // Load UTF-8 text encoded from codepoints array
-void UnloadUTF8(string text);                                // Unload UTF-8 text encoded from codepoints array
-int* LoadCodepoints(string text, int* count);                // Load all codepoints from a UTF-8 text string, codepoints count returned by parameter
-void UnloadCodepoints(int* codepoints);                      // Unload codepoints data from memory
-int GetCodepointCount(string text);                          // Get total number of codepoints in a UTF-8 encoded string
-int GetCodepoint(string text, int* codepointSize);           // Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
-int GetCodepointNext(string text, int *codepointSize);       // Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
-int GetCodepointPrevious(string text, int* codepointSize);   // Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
-string CodepointToUTF8(int codepoint, int* utf8Size);        // Encode one codepoint into UTF-8 byte array (array length returned as parameter)
+string LoadUTF8(int* codepoints, int length);                   // Load UTF-8 text encoded from codepoints array
+void UnloadUTF8(string text);                                   // Unload UTF-8 text encoded from codepoints array
+int* LoadCodepoints(string text, out int count);                // Load all codepoints from a UTF-8 text string, codepoints count returned by parameter
+void UnloadCodepoints(int* codepoints);                         // Unload codepoints data from memory
+int GetCodepointCount(string text);                             // Get total number of codepoints in a UTF-8 encoded string
+int GetCodepoint(string text, out int codepointSize);           // Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+int GetCodepointNext(string text, out int codepointSize);       // Get next codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+int GetCodepointPrevious(string text, out int codepointSize);   // Get previous codepoint in a UTF-8 encoded string, 0x3f('?') is returned on failure
+string CodepointToUTF8(int codepoint, out int utf8Size);        // Encode one codepoint into UTF-8 byte array (array length returned as parameter)
 
 int TextCopy(string dst, string src);                              // Copy one string to another, returns bytes copied
 bool TextIsEqual(string text1, string text2);                      // Check if two text string are equal
 int TextLength(string text);                                       // Get text length, checks for '\0' ending
-string TextFormat(string text, ...);                               // Text formatting with variables (sprintf() style)
+string TextFormat(string text);                                    // Text formatting with variables (sprintf() style)
 string TextSubtext(string text, int position, int length);         // Get a piece of a text string
 string TextReplace(string text, string replace, string by);        // Replace text string (WARNING: memory must be freed!)
 string TextInsert(string text, string insert, int position);       // Insert text in a position (WARNING: memory must be freed!)
 string TextJoin(sbyte** textList, int count, string delimiter);    // Join text strings with delimiter
-sbyte** TextSplit(string text, char delimiter, int* count);        // Split text into multiple strings
-void TextAppend(string text, string append, int* position);        // Append text at specific position and move cursor!
+sbyte** TextSplit(string text, char delimiter, out int count);        // Split text into multiple strings
+void TextAppend(string text, string append, out int position);      // Append text at specific position and move cursor!
 int TextFindIndex(string text, string find);                       // Find first text occurrence within a string
 string TextToUpper(string text);                                   // Get upper case version of provided string
 string TextToLower(string text);                                   // Get lower case version of provided string
