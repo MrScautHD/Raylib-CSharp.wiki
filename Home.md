@@ -204,6 +204,7 @@ byte* LoadFileData(string fileName, uint* dataSize);   // Load file data as byte
 void UnloadFileData(byte* data);                      // Unload file data allocated by LoadFileData()
 bool SaveFileData(string fileName, byte* data, uint dataSize);         // Save data to file from byte array (write), returns true on success
 bool ExportDataAsCode(byte* data, uint dataSize, string fileName);     // Export data to code (.h), returns true on success
+
 string LoadFileText(string fileName);                 // Load text data from file (read), returns a '\0' terminated string
 void UnloadFileText(string text);                     // Unload file text data allocated by LoadFileText()
 bool SaveFileText(string fileName, string text);      // Save text data to file (write), string must be '\0' terminated, returns true on success
@@ -239,6 +240,7 @@ byte* DecodeDataBase64(byte* data, int* outputSize);                      // Dec
 AutomationEventList LoadAutomationEventList(string fileName);                  // Load automation events list from file, NULL for empty list, capacity = MAX_AUTOMATION_EVENTS
 void UnloadAutomationEventList(ref AutomationEventList list);                  // Unload automation events list from file
 bool ExportAutomationEventList(AutomationEventList list, string fileName);     // Export automation events list as text file
+
 void SetAutomationEventList(ref AutomationEventList list);                     // Set automation event list to record to
 void SetAutomationEventBaseFrame(int frame);                                   // Set automation event internal base frame to start recording
 void StartAutomationEventRecording();                                          // Start recording automation events (AutomationEventList must be set)
@@ -297,6 +299,7 @@ Music LoadMusicStream(string fileName);                         // Load music st
 Music LoadMusicStreamFromMemory(string fileType, byte* data, int dataSize);    // Load music stream from data
 bool IsMusicReady(Music music);                                 // Checks if a music stream is ready
 void UnloadMusicStream(Music music);                            // Unload music stream
+
 void PlayMusicStream(Music music);                              // Start music playing
 bool IsMusicStreamPlaying(Music music);                         // Check if music is playing
 void UpdateMusicStream(Music music);                            // Updates buffers for music streaming
@@ -318,6 +321,7 @@ bool IsAudioStreamReady(AudioStream stream);                    // Checks if an 
 void UnloadAudioStream(AudioStream stream);                     // Unload audio stream and free memory
 void UpdateAudioStream(AudioStream stream, void* data, int frameCount);   // Update audio stream buffers with data
 bool IsAudioStreamProcessed(AudioStream stream);                // Check if any audio stream buffers requires refill
+
 void PlayAudioStream(AudioStream stream);                       // Play audio stream
 void PauseAudioStream(AudioStream stream);                      // Pause audio stream
 void ResumeAudioStream(AudioStream stream);                     // Resume audio stream
