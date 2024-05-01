@@ -674,10 +674,10 @@ Material* LoadMaterials(string fileName, out int materialCount);                
 Material LoadMaterialDefault();                                                       // Load default material (Supports: DIFFUSE, SPECULAR, NORMAL maps)
 bool IsMaterialReady(Material material);                                              // Check if a material is ready
 void UnloadMaterial(Material material);                                               // Unload material from GPU memory (VRAM)
-void SetMaterialShader(ref Material material, MaterialMapIndex mapIndex, Shader shader);      // Set the shader for a material.
+void SetMaterialShader(ref Material material, MaterialMapIndex mapIndex, Shader shader);          // Set the shader for a material.
 void SetMaterialTexture(ref Material material, MaterialMapIndex mapIndex, Texture2D texture);     // Sets the texture for a specific material map.
-void SetMaterialColor(ref Material material, MaterialMapIndex mapIndex, Color color);       // Sets the color of a specific material map.
-void SetMaterialValue(ref Material material, MaterialMapIndex mapIndex, float value);       // Sets the value of a specific map in a material.
+void SetMaterialColor(ref Material material, MaterialMapIndex mapIndex, Color color);             // Sets the color of a specific material map.
+void SetMaterialValue(ref Material material, MaterialMapIndex mapIndex, float value);             // Sets the value of a specific map in a material.
 ```
 
 ## Structs
