@@ -246,6 +246,96 @@ void StopAutomationEventRecording();                                           /
 void PlayAutomationEvent(AutomationEvent automationEvent);                     // Play a recorded automation event
 ```
 
+## AudioDevice
+```cs
+void Init();                                         // Initialize audio device and context
+void Close();                                        // Close the audio device and context
+bool IsReady();                                      // Check if audio device has been initialized successfully
+void SetMasterVolume(float volume);                  // Set master volume (listener)
+float GetMasterVolume();                             // Get master volume (listener)
+```
+
+## Wave Manager
+```cs
+Wave LoadWave(string fileName);                                 // Load wave data from file
+Wave LoadWaveFromMemory(string fileType, byte* fileData, int dataSize);    // Load wave from memory buffer, fileType refers to extension: i.e. '.wav'
+bool IsWaveReady(Wave wave);                                    // Checks if wave data is ready
+void UnloadWave(Wave wave);                                     // Unload wave data
+bool ExportWave(Wave wave, string fileName);                    // Export wave data to file, returns true on success
+bool ExportWaveAsCode(Wave wave, string fileName);              // Export wave sample data to code (.h), returns true on success
+
+Wave WaveCopy(Wave wave);                                       // Copy a wave to a new wave
+void WaveCrop(ref Wave wave, int initSample, int finalSample);  // Crop a wave to defined samples range
+void WaveFormat(ref Wave wave, int sampleRate, int sampleSize, int channels);   // Convert wave data to desired format
+float* LoadWaveSamples(Wave wave);                              // Load samples data from wave as a 32bit float data array
+void UnloadWaveSamples(float* samples);                         // Unload samples data loaded with LoadWaveSamples()
+```
+
+## Sound Manager
+```csharp
+Sound LoadSound(string fileName);                               // Load sound from file
+Sound LoadSoundFromWave(Wave wave);                             // Load sound from wave data
+Sound LoadSoundAlias(Sound source);                             // Create a new sound that shares the same sample data as the source sound, does not own the sound data
+bool IsSoundReady(Sound sound);                                 // Checks if a sound is ready
+void UpdateSound(Sound sound, void* data, int sampleCount);     // Update sound buffer with new data
+void UnloadSound(Sound sound);                                  // Unload sound
+void UnloadSoundAlias(Sound alias);                             // Unload a sound alias (does not deallocate sample data)
+
+void PlaySound(Sound sound);                                    // Play a sound
+void StopSound(Sound sound);                                    // Stop playing a sound
+void PauseSound(Sound sound);                                   // Pause a sound
+void ResumeSound(Sound sound);                                  // Resume a paused sound
+bool IsSoundPlaying(Sound sound);                               // Check if a sound is currently playing
+void SetSoundVolume(Sound sound, float volume);                 // Set volume for a sound (1.0 is max level)
+void SetSoundPitch(Sound sound, float pitch);                   // Set pitch for a sound (1.0 is base level)
+void SetSoundPan(Sound sound, float pan);                       // Set pan for a sound (0.5 is center)
+```
+
+## Music Manager
+```cs
+Music LoadMusicStream(string fileName);                         // Load music stream from file
+Music LoadMusicStreamFromMemory(string fileType, byte* data, int dataSize);    // Load music stream from data
+bool IsMusicReady(Music music);                                 // Checks if a music stream is ready
+void UnloadMusicStream(Music music);                            // Unload music stream
+void PlayMusicStream(Music music);                              // Start music playing
+bool IsMusicStreamPlaying(Music music);                         // Check if music is playing
+void UpdateMusicStream(Music music);                            // Updates buffers for music streaming
+void StopMusicStream(Music music);                              // Stop music playing
+void PauseMusicStream(Music music);                             // Pause music playing
+void ResumeMusicStream(Music music);                            // Resume playing paused music
+void SeekMusicStream(Music music, float position);              // Seek music to a position (in seconds)
+void SetMusicVolume(Music music, float volume);                 // Set volume for music (1.0 is max level)
+void SetMusicPitch(Music music, float pitch);                   // Set pitch for a music (1.0 is base level)
+void SetMusicPan(Music music, float pan);                       // Set pan for a music (0.5 is center)
+float GetMusicTimeLength(Music music);                          // Get music time length (in seconds)
+float GetMusicTimePlayed(Music music);                          // Get current music time played (in seconds)
+```
+
+## Audio Stream Manager
+```cs
+AudioStream LoadAudioStream(int sampleRate, int sampleSize, int channels);   // Load audio stream (to stream raw audio pcm data)
+bool IsAudioStreamReady(AudioStream stream);                    // Checks if an audio stream is ready
+void UnloadAudioStream(AudioStream stream);                     // Unload audio stream and free memory
+void UpdateAudioStream(AudioStream stream, void* data, int frameCount);   // Update audio stream buffers with data
+bool IsAudioStreamProcessed(AudioStream stream);                // Check if any audio stream buffers requires refill
+void PlayAudioStream(AudioStream stream);                       // Play audio stream
+void PauseAudioStream(AudioStream stream);                      // Pause audio stream
+void ResumeAudioStream(AudioStream stream);                     // Resume audio stream
+bool IsAudioStreamPlaying(AudioStream stream);                  // Check if audio stream is playing
+void StopAudioStream(AudioStream stream);                       // Stop audio stream
+void SetAudioStreamVolume(AudioStream stream, float volume);    // Set volume for audio stream (1.0 is max level)
+void SetAudioStreamPitch(AudioStream stream, float pitch);      // Set pitch for audio stream (1.0 is base level)
+void SetAudioStreamPan(AudioStream stream, float pan);          // Set pan for audio stream (0.5 is centered)
+void SetAudioStreamBufferSizeDefault(int size);                 // Default size for new audio streams
+void SetAudioStreamCallback(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> callback);    // Audio thread callback to request new data
+
+void AttachAudioStreamProcessor(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Attach audio stream processor to stream, receives the samples as <float>s
+void DetachAudioStreamProcessor(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Detach audio stream processor from stream
+
+void AttachAudioMixedProcessor(delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Attach audio stream processor to the entire audio pipeline, receives the samples as <float>s
+void DetachAudioMixedProcessor(delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Detach audio stream processor from the entire audio pipeline
+```
+
 ## ShapeManager
 ```cs
 void SetShapesTexture(Texture2D texture, Rectangle source);                                        // Set texture and rectangle to be used on shapes drawing
@@ -568,82 +658,6 @@ RayCollision GetRayCollisionBox(Ray ray, BoundingBox box);                      
 RayCollision GetRayCollisionMesh(Ray ray, Mesh mesh, Matrix4x4 transform);                    // Get collision info between ray and mesh
 RayCollision GetRayCollisionTriangle(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3);            // Get collision info between ray and triangle
 RayCollision GetRayCollisionQuad(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3, Vector3 p4);    // Get collision info between ray and quad
-```
-
-## AudioManager
-```cs
-void InitAudioDevice();                                         // Initialize audio device and context
-void CloseAudioDevice();                                        // Close the audio device and context
-bool IsAudioDeviceReady();                                      // Check if audio device has been initialized successfully
-void SetMasterVolume(float volume);                             // Set master volume (listener)
-float GetMasterVolume();                                        // Get master volume (listener)
-
-Wave LoadWave(string fileName);                                 // Load wave data from file
-Wave LoadWaveFromMemory(string fileType, byte* fileData, int dataSize);    // Load wave from memory buffer, fileType refers to extension: i.e. '.wav'
-bool IsWaveReady(Wave wave);                                    // Checks if wave data is ready
-Sound LoadSound(string fileName);                               // Load sound from file
-Sound LoadSoundFromWave(Wave wave);                             // Load sound from wave data
-Sound LoadSoundAlias(Sound source);                             // Create a new sound that shares the same sample data as the source sound, does not own the sound data
-bool IsSoundReady(Sound sound);                                 // Checks if a sound is ready
-void UpdateSound(Sound sound, void* data, int sampleCount);     // Update sound buffer with new data
-void UnloadWave(Wave wave);                                     // Unload wave data
-void UnloadSound(Sound sound);                                  // Unload sound
-void UnloadSoundAlias(Sound alias);                             // Unload a sound alias (does not deallocate sample data)
-bool ExportWave(Wave wave, string fileName);                    // Export wave data to file, returns true on success
-bool ExportWaveAsCode(Wave wave, string fileName);              // Export wave sample data to code (.h), returns true on success
-
-void PlaySound(Sound sound);                                    // Play a sound
-void StopSound(Sound sound);                                    // Stop playing a sound
-void PauseSound(Sound sound);                                   // Pause a sound
-void ResumeSound(Sound sound);                                  // Resume a paused sound
-bool IsSoundPlaying(Sound sound);                               // Check if a sound is currently playing
-void SetSoundVolume(Sound sound, float volume);                 // Set volume for a sound (1.0 is max level)
-void SetSoundPitch(Sound sound, float pitch);                   // Set pitch for a sound (1.0 is base level)
-void SetSoundPan(Sound sound, float pan);                       // Set pan for a sound (0.5 is center)
-Wave WaveCopy(Wave wave);                                       // Copy a wave to a new wave
-void WaveCrop(ref Wave wave, int initSample, int finalSample);  // Crop a wave to defined samples range
-void WaveFormat(ref Wave wave, int sampleRate, int sampleSize, int channels);   // Convert wave data to desired format
-float* LoadWaveSamples(Wave wave);                              // Load samples data from wave as a 32bit float data array
-void UnloadWaveSamples(float* samples);                         // Unload samples data loaded with LoadWaveSamples()
-
-Music LoadMusicStream(string fileName);                    // Load music stream from file
-Music LoadMusicStreamFromMemory(string fileType, byte* data, int dataSize);   // Load music stream from data
-bool IsMusicReady(Music music);                                 // Checks if a music stream is ready
-void UnloadMusicStream(Music music);                            // Unload music stream
-void PlayMusicStream(Music music);                              // Start music playing
-bool IsMusicStreamPlaying(Music music);                         // Check if music is playing
-void UpdateMusicStream(Music music);                            // Updates buffers for music streaming
-void StopMusicStream(Music music);                              // Stop music playing
-void PauseMusicStream(Music music);                             // Pause music playing
-void ResumeMusicStream(Music music);                            // Resume playing paused music
-void SeekMusicStream(Music music, float position);              // Seek music to a position (in seconds)
-void SetMusicVolume(Music music, float volume);                 // Set volume for music (1.0 is max level)
-void SetMusicPitch(Music music, float pitch);                   // Set pitch for a music (1.0 is base level)
-void SetMusicPan(Music music, float pan);                       // Set pan for a music (0.5 is center)
-float GetMusicTimeLength(Music music);                          // Get music time length (in seconds)
-float GetMusicTimePlayed(Music music);                          // Get current music time played (in seconds)
-
-AudioStream LoadAudioStream(int sampleRate, int sampleSize, int channels); // Load audio stream (to stream raw audio pcm data)
-bool IsAudioStreamReady(AudioStream stream);                    // Checks if an audio stream is ready
-void UnloadAudioStream(AudioStream stream);                     // Unload audio stream and free memory
-void UpdateAudioStream(AudioStream stream, void* data, int frameCount); // Update audio stream buffers with data
-bool IsAudioStreamProcessed(AudioStream stream);                // Check if any audio stream buffers requires refill
-void PlayAudioStream(AudioStream stream);                       // Play audio stream
-void PauseAudioStream(AudioStream stream);                      // Pause audio stream
-void ResumeAudioStream(AudioStream stream);                     // Resume audio stream
-bool IsAudioStreamPlaying(AudioStream stream);                  // Check if audio stream is playing
-void StopAudioStream(AudioStream stream);                       // Stop audio stream
-void SetAudioStreamVolume(AudioStream stream, float volume);    // Set volume for audio stream (1.0 is max level)
-void SetAudioStreamPitch(AudioStream stream, float pitch);      // Set pitch for audio stream (1.0 is base level)
-void SetAudioStreamPan(AudioStream stream, float pan);          // Set pan for audio stream (0.5 is centered)
-void SetAudioStreamBufferSizeDefault(int size);                 // Default size for new audio streams
-void SetAudioStreamCallback(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> callback);    // Audio thread callback to request new data
-
-void AttachAudioStreamProcessor(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Attach audio stream processor to stream, receives the samples as <float>s
-void DetachAudioStreamProcessor(AudioStream stream, delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Detach audio stream processor from stream
-
-void AttachAudioMixedProcessor(delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Attach audio stream processor to the entire audio pipeline, receives the samples as <float>s
-void DetachAudioMixedProcessor(delegate* unmanaged[Cdecl]<void*, uint, void> processor);   // Detach audio stream processor from the entire audio pipeline
 ```
 
 ## Structs
