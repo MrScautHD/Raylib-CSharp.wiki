@@ -20,7 +20,6 @@ void UnloadRandomSequenceSpan(ReadOnlySpan<int> sequence);    // Unload random v
 
 void* MemAlloc(int size);                             // Internal memory allocator
 T* MemAlloc<T>(int size) where T : unmanaged;         // Internal memory allocator
-
 void* MemRealloc(void* ptr, int size);                // Internal memory reallocator
 T* MemRealloc<T>(T* ptr, int size) where T : unmanaged;    // Internal memory reallocator
 void MemFree(void* ptr);                              // Internal memory free
