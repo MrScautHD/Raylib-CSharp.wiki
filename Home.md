@@ -7,18 +7,24 @@
 
 ## Raylib
 ```cs
-void TakeScreenshot(string fileName);                 // Takes a screenshot of current screen (filename extension defines format)
-void SetConfigFlags(ConfigFlag flags);                // Setup init configuration flags (view FLAGS)
-void OpenURL(string url);                             // Open URL with default system browser (if available)
+void TakeScreenshot(string fileName);                // Takes a screenshot of current screen (filename extension defines format)
+void SetConfigFlags(ConfigFlag flags);               // Setup init configuration flags (view FLAGS)
+void OpenURL(string url);                            // Open URL with default system browser (if available)
 
-void SetRandomSeed(uint seed);                         // Set the seed for the random number generator
+void SetRandomSeed(uint seed);                        // Set the seed for the random number generator
 int GetRandomValue(int min, int max);                 // Get a random value between min and max (both included)
 int* LoadRandomSequence(int count, int min, int max); // Load random values sequence, no values repeated
+ReadOnlySpan<int> LoadRandomSequenceSpan(int count, int min, int max);   // Load random values sequence, no values repeated
 void UnloadRandomSequence(int* sequence);             // Unload random values sequence
+void UnloadRandomSequenceSpan(ReadOnlySpan<int> sequence);    // Unload random values sequence
 
 void* MemAlloc(int size);                             // Internal memory allocator
+T* MemAlloc<T>(int size) where T : unmanaged;         // Internal memory allocator
+
 void* MemRealloc(void* ptr, int size);                // Internal memory reallocator
+T* MemRealloc<T>(T* ptr, int size) where T : unmanaged;    // Internal memory reallocator
 void MemFree(void* ptr);                              // Internal memory free
+void MemFree<T>(T* ptr) where T : unmanaged;          // Internal memory free
 ```
 
 ## Window
