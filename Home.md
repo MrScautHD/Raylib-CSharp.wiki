@@ -51,7 +51,7 @@ void SetMaxSize(int width, int height);               // Set window maximum dime
 void SetSize(int width, int height);                  // Set window dimensions
 void SetOpacity(float opacity);                       // Set window opacity [0.0f..1.0f] (only PLATFORM_DESKTOP)
 void SetFocused();                                    // Set window focused (only PLATFORM_DESKTOP)
-void* GetHandle();                                    // Get native window handle
+nint GetHandle();                                    // Get native window handle
 int GetScreenWidth();                                 // Get current screen width
 int GetScreenHeight();                                // Get current screen height
 int GetRenderWidth();                                 // Get current render width (it considers HiDPI)
