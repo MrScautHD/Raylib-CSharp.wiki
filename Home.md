@@ -42,7 +42,7 @@ void Maximize();                                      // Set window state: maxim
 void Minimize();                                      // Set window state: minimized, if resizable (only PLATFORM_DESKTOP)
 void Restore();                                       // Set window state: not minimized/maximized (only PLATFORM_DESKTOP)
 void SetIcon(Image image);                            // Set icon for window (single image, RGBA 32bit, only PLATFORM_DESKTOP)
-void SetIcons(Image* images, int count);              // Set icon for window (multiple images, RGBA 32bit, only PLATFORM_DESKTOP)
+void SetIcons(Span<Image> images, int count);         // Set icon for window (multiple images, RGBA 32bit, only PLATFORM_DESKTOP)
 void SetTitle(string title);                          // Set title for window (only PLATFORM_DESKTOP and PLATFORM_WEB)
 void SetPosition(int x, int y);                       // Set window position on screen (only PLATFORM_DESKTOP)
 void SetMonitor(int monitor);                         // Set monitor for the current window
@@ -95,10 +95,10 @@ void EndVrStereoMode();                               // End stereo rendering (r
 void SwapScreenBuffer();                              // Swap back buffer with front buffer (screen drawing)
 ```
 
-## VrManager
+## VrStereoConfig
 ```cs
-VrStereoConfig LoadStereoConfig(VrDeviceInfo device);  // Load VR stereo config for VR simulator device parameters
-void UnloadStereoConfig(VrStereoConfig config);        // Unload VR stereo config
+VrStereoConfig Load(VrDeviceInfo device);  // Load VR stereo config for VR simulator device parameters
+void Unload();                             // Unload VR stereo config
 ```
 
 ## ShaderManager
