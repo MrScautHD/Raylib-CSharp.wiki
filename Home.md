@@ -418,10 +418,10 @@ void SetPan(float pan);                                         // Set pan for a
 
 ## Music
 ```cs
-Music LoadStream(string fileName);                              // Load music stream from file
-Music LoadStreamFromMemory(string fileType, ReadOnlySpan<byte> data);    // Load music stream from data
+Music Load(string fileName);                              // Load music stream from file
+Music LoadFromMemory(string fileType, ReadOnlySpan<byte> data);    // Load music stream from data
 bool IsReady();                                                 // Checks if a music stream is ready
-void UnloadStream();                                            // Unload music stream
+void Unload();                                                  // Unload music stream
 
 void PlayStream();                                              // Start music playing
 bool IsStreamPlaying();                                         // Check if music is playing
